@@ -36,6 +36,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Stops a stray wide element from side-scrolling the whole page on phones. */
+    overflow-x: hidden;
   }
   body {
     background: var(--color-cream);
@@ -43,6 +45,17 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  /* Long unbroken strings (emails, URLs, place names) shouldn't widen the page. */
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  li,
+  a {
+    overflow-wrap: break-word;
   }
   h1,
   h2,

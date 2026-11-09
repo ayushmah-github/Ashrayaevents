@@ -104,7 +104,7 @@ export default function AboutSectionEditor({
   }
 
   return (
-    <div className="rounded-2xl bg-white p-6 shadow-[0_10px_40px_-30px_rgba(74,16,32,0.4)] sm:p-7">
+    <div className="rounded-2xl bg-white p-5 shadow-[0_10px_40px_-30px_rgba(74,16,32,0.4)] sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-serif text-2xl text-maroon">{title}</h2>
         <label className="flex items-center gap-2 text-sm font-medium text-ink">

@@ -103,7 +103,7 @@ export default function ResourceManager({ resource }: { resource: Resource }) {
           {rows.map((row) => (
             <li
               key={row.id}
-              className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-[0_10px_40px_-30px_rgba(74,16,32,0.4)]"
+              className="flex flex-wrap items-center gap-3 rounded-2xl bg-white p-4 shadow-[0_10px_40px_-30px_rgba(74,16,32,0.4)] sm:flex-nowrap sm:gap-4"
             >
               {resource.imageField && row[resource.imageField] ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -123,13 +123,16 @@ export default function ResourceManager({ resource }: { resource: Resource }) {
                   <p className="truncate text-sm text-ink-soft">{row[resource.subtitleField]}</p>
                 )}
               </div>
-              <button
-                onClick={() => setEditing(row)}
-                className="rounded-full border border-maroon/30 px-4 py-1.5 text-sm font-medium text-maroon hover:bg-maroon hover:text-cream"
-              >
-                Edit
-              </button>
-              <DeleteButton table={table} id={row.id} onDone={load} warning={resource.deleteWarning} />
+              {/* On phones these wrap onto their own line instead of squeezing the title. */}
+              <div className="flex w-full items-center justify-end gap-2 sm:w-auto sm:gap-4">
+                <button
+                  onClick={() => setEditing(row)}
+                  className="rounded-full border border-maroon/30 px-4 py-2 text-sm font-medium text-maroon hover:bg-maroon hover:text-cream"
+                >
+                  Edit
+                </button>
+                <DeleteButton table={table} id={row.id} onDone={load} warning={resource.deleteWarning} />
+              </div>
             </li>
           ))}
         </ul>
@@ -238,7 +241,7 @@ function RecordForm({
   }
 
   return (
-    <div className="max-w-2xl rounded-3xl bg-white p-7 shadow-[var(--shadow-soft)]">
+    <div className="max-w-2xl rounded-3xl bg-white p-5 shadow-[var(--shadow-soft)] sm:p-7">
       <div className="space-y-5">
         {resource.fields.map((f) => (
           <FieldInput key={f.name} field={f} value={values[f.name]} onChange={(v) => set(f.name, v)} />

@@ -28,7 +28,7 @@ export default function Section({
   return (
     <section
       id={id}
-      className={cn("py-20 sm:py-28", toneClasses[tone], className)}
+      className={cn("py-14 sm:py-20 lg:py-28", toneClasses[tone], className)}
     >
       <Container size={containerSize}>{children}</Container>
     </section>

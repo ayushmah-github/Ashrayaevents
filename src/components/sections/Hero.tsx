@@ -31,7 +31,7 @@ export default function Hero({ images, videoSrc }: { images?: string[]; videoSrc
   // Muted background video takes over when configured (Shaandaar-style hero).
   if (heroVideo) {
     return (
-      <section className="relative h-screen w-full overflow-hidden">
+      <section className="relative h-[100svh] w-full overflow-hidden">
         <video
           className="absolute inset-0 h-full w-full object-cover"
           autoPlay
@@ -49,7 +49,7 @@ export default function Hero({ images, videoSrc }: { images?: string[]; videoSrc
   }
 
   return (
-    <section className="relative h-screen w-full overflow-hidden">
+    <section className="relative h-[100svh] w-full overflow-hidden">
       <AnimatePresence>
         <motion.div
           key={index}

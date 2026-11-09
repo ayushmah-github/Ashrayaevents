@@ -18,7 +18,7 @@ export default function PageHeader({
   image?: string;
 }) {
   return (
-    <header className="relative overflow-hidden pt-32 pb-20 text-cream sm:pt-40 sm:pb-24">
+    <header className="relative overflow-hidden pt-28 pb-14 text-cream sm:pt-40 sm:pb-24">
       {image ? (
         <>
           <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
@@ -32,7 +32,7 @@ export default function PageHeader({
       )}
       <Container className="relative text-center">
         {eyebrow && <p className="eyebrow text-gold-light">{eyebrow}</p>}
-        <h1 className="mt-4 text-5xl text-balance sm:text-6xl">{title}</h1>
+        <h1 className="mt-4 text-3xl text-balance sm:text-5xl lg:text-6xl">{title}</h1>
         {intro && <p className="mx-auto mt-5 max-w-2xl text-lg text-cream/85">{intro}</p>}
         <div className="rule-gold mx-auto mt-8 w-24" />
       </Container>

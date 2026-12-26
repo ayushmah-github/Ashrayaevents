@@ -45,11 +45,11 @@ export default function Navbar() {
         hidden && !open ? "-translate-y-full" : "translate-y-0",
       )}
     >
-      <nav className="flex w-full items-center justify-between px-5 py-4 sm:px-8">
+      <nav className="flex w-full items-center justify-between px-5 py-4 sm:px-8 min-[700px]:flex-col min-[700px]:gap-3 xl:flex-row">
         <Logo className="text-cream" size="lg" showTagline />
 
         {/* Desktop links */}
-        <ul className="font-nav hidden items-center gap-8 xl:flex">
+        <ul className="font-nav hidden flex-wrap items-center justify-center gap-x-5 gap-y-2 min-[700px]:flex xl:gap-8">
           {navLinks.map((link) => {
             const active =
               link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -58,7 +58,7 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   className={cn(
-                    "inline-block text-[12px] font-medium uppercase tracking-[0.16em] text-cream/90 transition-colors hover:text-gold",
+                    "inline-block text-[11px] font-medium uppercase tracking-[0.1em] lg:text-[12px] lg:tracking-[0.16em] xl:text-[13px] text-cream/90 transition-colors hover:text-gold",
                     active && "text-gold",
                   )}
                 >
@@ -72,7 +72,7 @@ export default function Navbar() {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen((v) => !v)}
-          className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 text-cream xl:hidden"
+          className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 text-cream min-[700px]:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -90,7 +90,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="overflow-hidden bg-ink/95 xl:hidden"
+            className="overflow-hidden bg-ink/95 min-[700px]:hidden"
           >
             <ul className="font-nav flex flex-col gap-1 px-1 pb-6 pt-2 sm:px-4">
               {navLinks.map((link) => (

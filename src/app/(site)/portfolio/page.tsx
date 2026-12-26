@@ -21,7 +21,7 @@ export default async function PortfolioPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Our work"
+        eyebrow="Wedding stories"
         title={banner?.title || "Portfolio"}
         intro={banner?.subtitle || "A curated look at the celebrations we've designed and delivered. Filter by event type and tap any image to view."}
         image={banner?.image}

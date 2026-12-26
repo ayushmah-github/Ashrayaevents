@@ -50,7 +50,7 @@ export default async function DecorationDetailPage({
 
   return (
     <>
-      <div className="pt-28 sm:pt-32">
+      <div className="pt-28 sm:pt-40 xl:pt-32">
         <Container size="wide">
           <Link href="/decorations" className="text-sm font-semibold text-gold-dark hover:text-maroon">
             ← Back to decorations

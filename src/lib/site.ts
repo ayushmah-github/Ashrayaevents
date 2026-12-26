@@ -64,7 +64,7 @@ export const navLinks = [
   { href: "/about", label: "About" },
   { href: "/how-it-works", label: "How It Works" },
   { href: "/destinations", label: "Destinations" },
-  { href: "/portfolio", label: "Our Work" },
+  { href: "/portfolio", label: "Wedding Stories" },
   { href: "/blog", label: "Blogs" },
   { href: "/contact", label: "Contact Us" },
 ];

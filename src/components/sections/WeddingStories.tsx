@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { getPortfolio } from "@/lib/cms/content";
 import Container from "@/components/ui/Container";
-import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 
 /** "Wedding Stories" — tall portrait cards of past celebrations. */
@@ -11,11 +10,6 @@ export default async function WeddingStories() {
   return (
     <section className="bg-cream py-14 sm:py-20 lg:py-28">
       <Container size="wide">
-        <div className="mb-10 flex justify-center">
-          <Button href="/portfolio" variant="primary">
-            Our Work
-          </Button>
-        </div>
         <div className="text-center">
           <h2 className="font-serif text-4xl text-maroon sm:text-5xl">Wedding Stories</h2>
           <p className="mt-2 text-ink-soft">Special moments we&rsquo;ve had the joy of creating.</p>

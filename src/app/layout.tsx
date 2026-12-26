@@ -63,6 +63,21 @@ export const metadata: Metadata = {
   alternates: { canonical: site.url },
 };
 
+// Tablets get the desktop layout, scaled to fit: we tell them the page is 1280px
+// wide. Phones (short screen side under 700px) and computers are unaffected.
+// The observer re-applies it when Next re-renders <head> on navigation.
+const tabletDesktopView = `(function () {
+  if (!navigator.maxTouchPoints || Math.min(screen.width, screen.height) < 700) return;
+  var content = "width=1280";
+  function apply() {
+    document.querySelectorAll('meta[name="viewport"]').forEach(function (m) {
+      if (m.getAttribute("content") !== content) m.setAttribute("content", content);
+    });
+  }
+  apply();
+  new MutationObserver(apply).observe(document.head, { childList: true, subtree: true, attributes: true });
+})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -72,6 +87,7 @@ export default function RootLayout({
       className={`${cormorant.variable} ${manrope.variable} ${allura.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream text-ink">
+        <script dangerouslySetInnerHTML={{ __html: tabletDesktopView }} />
         {children}
       </body>
     </html>

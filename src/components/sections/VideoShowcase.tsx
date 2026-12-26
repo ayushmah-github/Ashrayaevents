@@ -1,20 +1,25 @@
 import Button from "@/components/ui/Button";
 import { getSiteSettings } from "@/lib/cms/content";
+import { isVideoUrl } from "@/lib/utils";
 
 const DEFAULT_POSTER =
   "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=2000&q=70&auto=format&fit=crop";
 
 /**
- * Full-bleed silent background video with an overlay message. Poster + video
- * editable in admin (Site Settings → Film band poster / Hero video URL).
+ * Full-bleed silent looping video (or photo) with an overlay message. Editable
+ * in admin (Site Settings → Film band photo or video).
  */
 export default async function VideoShowcase() {
   const settings = await getSiteSettings();
-  const poster = settings.videoPoster || DEFAULT_POSTER;
-  const videoSrc = settings.heroVideo || "/video/showreel.mp4";
+  const media = settings.videoPoster || DEFAULT_POSTER;
+  // An uploaded video plays on its own; a photo stays as the poster.
+  const isVideo = isVideoUrl(media);
+  const poster = isVideo ? undefined : media;
+  const videoSrc = isVideo ? media : settings.heroVideo || "/video/showreel.mp4";
   return (
     <section className="relative flex min-h-[70vh] items-center justify-center overflow-hidden">
       <video
+        key={videoSrc}
         className="absolute inset-0 h-full w-full object-cover"
         autoPlay
         muted
@@ -22,7 +27,7 @@ export default async function VideoShowcase() {
         playsInline
         poster={poster}
       >
-        <source src={videoSrc} type="video/mp4" />
+        <source src={videoSrc} type={videoSrc.includes(".webm") ? "video/webm" : "video/mp4"} />
       </video>
       <div className="absolute inset-0 bg-maroon-dark/60" />
 

@@ -3,6 +3,11 @@ export function cn(...classes: Array<string | false | null | undefined>): string
   return classes.filter(Boolean).join(" ");
 }
 
+/** True when an uploaded media URL points at a video rather than a photo. */
+export function isVideoUrl(url: string): boolean {
+  return /\.(mp4|webm)(\?|$)/i.test(url);
+}
+
 /** wa.me deep link with an optional prefilled message. */
 export function whatsappLink(digits: string, message?: string): string {
   const base = `https://wa.me/${digits}`;

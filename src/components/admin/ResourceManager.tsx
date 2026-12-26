@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Field, Resource } from "@/lib/admin/resources";
 import { uploadFile } from "@/lib/admin/upload-client";
+import { isVideoUrl } from "@/lib/utils";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type Row = Record<string, any>;
@@ -329,6 +330,7 @@ function FieldInput({
         />
       )}
       {field.type === "image" && <ImageInput value={value} onChange={onChange} />}
+      {field.type === "media" && <ImageInput value={value} onChange={onChange} allowVideo />}
       {field.type === "list" && <ListInput value={value} onChange={onChange} />}
       {field.type === "imagelist" && <ImageListInput value={value} onChange={onChange} />}
       {field.type === "statlist" && <StatListInput value={value} onChange={onChange} />}
@@ -381,7 +383,15 @@ function ReferenceSelect({
   );
 }
 
-function ImageInput({ value, onChange }: { value?: string; onChange: (v: string) => void }) {
+function ImageInput({
+  value,
+  onChange,
+  allowVideo = false,
+}: {
+  value?: string;
+  onChange: (v: string) => void;
+  allowVideo?: boolean;
+}) {
   const [busy, setBusy] = useState(false);
   async function pick(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
@@ -389,25 +399,32 @@ function ImageInput({ value, onChange }: { value?: string; onChange: (v: string)
     setBusy(true);
     try {
       onChange(await uploadFile(file));
-    } catch {
-      alert("Upload failed.");
+    } catch (err) {
+      alert(err instanceof Error ? err.message : "Upload failed.");
     } finally {
       setBusy(false);
     }
   }
   return (
     <div className="flex items-center gap-4">
-      {value ? (
+      {value && isVideoUrl(value) ? (
+        <video src={value} className="h-20 w-32 rounded-lg object-cover" autoPlay muted loop playsInline />
+      ) : value ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={value} alt="" className="h-20 w-20 rounded-lg object-cover" />
       ) : (
         <div className="flex h-20 w-20 items-center justify-center rounded-lg bg-sand text-xs text-ink-soft">
-          No image
+          {allowVideo ? "Empty" : "No image"}
         </div>
       )}
       <label className="cursor-pointer rounded-full border border-maroon/30 px-4 py-2 text-sm font-medium text-maroon hover:bg-maroon hover:text-cream">
         {busy ? "Uploading…" : value ? "Replace" : "Upload"}
-        <input type="file" accept="image/*" className="hidden" onChange={pick} />
+        <input
+          type="file"
+          accept={allowVideo ? "image/*,video/mp4,video/webm" : "image/*"}
+          className="hidden"
+          onChange={pick}
+        />
       </label>
       {value && (
         <button onClick={() => onChange("")} className="text-sm text-red-600 hover:underline">

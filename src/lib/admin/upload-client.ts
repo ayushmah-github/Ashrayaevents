@@ -39,7 +39,30 @@ async function compressImage(file: File): Promise<File> {
   }
 }
 
+/** Upload a video straight to storage, bypassing the server's body size cap. */
+async function uploadVideo(file: File): Promise<string> {
+  const res = await fetch("/api/admin/upload/sign", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ name: file.name }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || "Upload failed");
+
+  const put = await fetch(data.signedUrl, {
+    method: "PUT",
+    headers: { "content-type": file.type },
+    body: file,
+  });
+  if (!put.ok) {
+    const err = await put.json().catch(() => null);
+    throw new Error(err?.message || "Upload failed");
+  }
+  return data.url as string;
+}
+
 export async function uploadFile(file: File): Promise<string> {
+  if (file.type.startsWith("video/")) return uploadVideo(file);
   const optimized = await compressImage(file);
   const fd = new FormData();
   fd.append("file", optimized);

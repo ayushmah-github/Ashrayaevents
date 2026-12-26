@@ -25,7 +25,7 @@ export default async function IntroFeature() {
   const img2 = s.introImage2 || DEFAULT_IMG2;
 
   return (
-    <section className="bg-cream py-24 sm:py-32">
+    <section className="bg-cream py-14 sm:py-20 lg:py-28">
       <Container size="wide">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Left — two separate, staggered images */}
@@ -60,7 +60,7 @@ export default async function IntroFeature() {
               {title}
             </h2>
             <div className="rule-gold mt-7 w-24" />
-            <div className="mt-7 max-w-xl space-y-4 whitespace-pre-line text-lg leading-relaxed text-ink-soft">
+            <div className="mt-7 space-y-4 lg:max-w-xl whitespace-pre-line text-lg leading-relaxed text-ink-soft">
               {body}
             </div>
           </Reveal>

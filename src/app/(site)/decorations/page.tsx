@@ -38,7 +38,7 @@ export default async function DecorationsPage({
       />
 
       {/* Category strip */}
-      <Section tone="cream" className="pb-6">
+      <Section tone="cream" className="pb-6 sm:pb-6 lg:pb-6">
         <div className="flex gap-4 overflow-x-auto pb-2">
           {categories.map((c) => (
             <Link
@@ -65,7 +65,7 @@ export default async function DecorationsPage({
         </div>
       </Section>
 
-      <Section tone="sand" className="pt-6">
+      <Section tone="sand" className="pt-6 sm:pt-6 lg:pt-6">
         <DecorationsBrowser
           decorations={decorations}
           categories={categories}

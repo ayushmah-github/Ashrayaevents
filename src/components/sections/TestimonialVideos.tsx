@@ -15,7 +15,7 @@ export default async function TestimonialVideos() {
     .filter(Boolean)
     .slice(0, 2);
   return (
-    <section className="bg-cream py-20 sm:py-28">
+    <section className="bg-cream py-14 sm:py-20 lg:py-28">
       <Container>
         <Reveal>
           <h2 className="font-serif text-3xl text-maroon sm:text-4xl">

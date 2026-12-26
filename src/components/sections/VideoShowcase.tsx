@@ -26,7 +26,7 @@ export default async function VideoShowcase() {
       </video>
       <div className="absolute inset-0 bg-maroon-dark/60" />
 
-      <div className="relative z-10 mx-auto max-w-3xl px-5 text-center text-cream">
+      <div className="relative z-10 mx-auto max-w-3xl px-5 text-center sm:px-8 text-cream">
         <p className="eyebrow text-gold-light">Our celebrations, in motion</p>
         <h2 className="mt-5 text-4xl text-balance sm:text-5xl">
           Every frame, a memory made.

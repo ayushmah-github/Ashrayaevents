@@ -104,8 +104,8 @@ export default async function AboutPage() {
           in an underlined text-link CTA — matches the reference site's
           layout exactly, instead of a full-width banner + separate sections. */}
       {hero.isPublished && (
-        <Section tone="cream">
-          <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "About" }]} />
+        <Section tone="cream" className="pt-28 sm:pt-32 lg:pt-32">
+          <Breadcrumb flush items={[{ label: "Home", href: "/" }, { label: "About" }]} />
 
           <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:items-start">
             <Reveal>
@@ -345,7 +345,7 @@ export default async function AboutPage() {
               href="/contact"
               variant="outline"
               size="lg"
-              className="border-cream/50 text-cream hover:bg-cream hover:text-maroon"
+              className="border-cream/50! text-cream! hover:border-cream! hover:bg-cream! hover:text-maroon!"
             >
               Contact Us
             </Button>

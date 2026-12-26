@@ -17,7 +17,7 @@ export default function InspirationGallery({ inspirationTabs }: { inspirationTab
   const frames = inspirationTabs[active]?.frames ?? [];
 
   return (
-    <section className="bg-cream py-20 sm:py-28">
+    <section className="bg-cream py-14 sm:py-20 lg:py-28">
       <Container size="wide">
         <SectionHeading
           eyebrow="Give your day a new look"

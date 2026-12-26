@@ -30,7 +30,7 @@ export default async function ServicesPage() {
       />
 
       {/* Alternating service rows, each anchored for footer/homepage deep links */}
-      <Section tone="cream" className="pb-10">
+      <Section tone="cream" className="pb-10 sm:pb-10 lg:pb-10">
         <div className="space-y-24">
           {services.map((service, i) => (
             <div

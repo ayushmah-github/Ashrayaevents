@@ -11,7 +11,7 @@ import Reveal from "@/components/ui/Reveal";
 export default async function WeddingCategories() {
   const weddingCategories = await getHomeCategories();
   return (
-    <section className="bg-cream py-20 sm:py-28">
+    <section className="bg-cream py-14 sm:py-20 lg:py-28">
       <Container size="wide">
         <div className="text-center">
           <h2 className="font-serif text-3xl uppercase tracking-wide text-ink sm:text-4xl">

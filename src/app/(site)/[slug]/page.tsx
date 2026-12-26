@@ -73,10 +73,12 @@ export default async function DestinationPage({
       </Section>
 
       {page.blocks.length > 0 && (
-        <Section tone="cream" className="space-y-20 pt-0">
-          {page.blocks.map((block, i) => (
-            <DestinationBlock key={`${block.heading ?? "block"}-${i}`} block={block} />
-          ))}
+        <Section tone="cream" className="pt-0 sm:pt-0 lg:pt-0">
+          <div className="space-y-14 lg:space-y-20">
+            {page.blocks.map((block, i) => (
+              <DestinationBlock key={`${block.heading ?? "block"}-${i}`} block={block} />
+            ))}
+          </div>
         </Section>
       )}
 
@@ -126,7 +128,7 @@ export default async function DestinationPage({
         <LatestPosts />
       </Section>
 
-      <Section tone="cream" className="pt-0">
+      <Section tone="cream" className="pt-0 sm:pt-0 lg:pt-0">
         <SectionHeading eyebrow="Follow along" title="Moments, as they happen" />
         <InstagramStrip />
       </Section>

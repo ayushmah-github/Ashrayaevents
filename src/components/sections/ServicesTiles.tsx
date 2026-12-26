@@ -8,7 +8,7 @@ import Reveal from "@/components/ui/Reveal";
 export default async function ServicesTiles() {
   const capabilities = await getServiceTiles();
   return (
-    <section className="bg-cream py-20 sm:py-28">
+    <section className="bg-cream py-14 sm:py-20 lg:py-28">
       <Container size="wide">
         <SectionHeading eyebrow="End-to-end" title="Services We Provide" />
         <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">

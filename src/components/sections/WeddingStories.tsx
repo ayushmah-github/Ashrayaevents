@@ -9,7 +9,7 @@ import Reveal from "@/components/ui/Reveal";
 export default async function WeddingStories() {
   const stories = (await getPortfolio()).slice(0, 4);
   return (
-    <section className="bg-cream py-20 sm:py-28">
+    <section className="bg-cream py-14 sm:py-20 lg:py-28">
       <Container size="wide">
         <div className="mb-10 flex justify-center">
           <Button href="/portfolio" variant="primary">

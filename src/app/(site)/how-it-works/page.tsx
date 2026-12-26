@@ -83,10 +83,12 @@ export default async function HowItWorksPage() {
       )}
 
       {/* The 4 steps, linear — anchored for the navigator above */}
-      <Section tone="cream" className="space-y-24 pt-0">
-        {steps.map((step, i) => (
-          <StepSection key={step.slug} step={step} index={i} />
-        ))}
+      <Section tone="cream" className="pt-0 sm:pt-0 lg:pt-0">
+        <div className="space-y-16 lg:space-y-24">
+          {steps.map((step, i) => (
+            <StepSection key={step.slug} step={step} index={i} />
+          ))}
+        </div>
       </Section>
 
       {/* Meet Your Team */}

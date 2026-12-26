@@ -13,7 +13,7 @@ export default function CTASection({
   subtitle?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-maroon py-24 text-cream">
+    <section className="relative overflow-hidden bg-maroon py-14 sm:py-20 lg:py-28 text-cream">
       <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
       <Container className="relative text-center">
@@ -29,7 +29,7 @@ export default function CTASection({
               href="/contact"
               variant="outline"
               size="lg"
-              className="border-cream/50 text-cream hover:bg-cream hover:text-maroon"
+              className="border-cream/50! text-cream! hover:border-cream! hover:bg-cream! hover:text-maroon!"
             >
               Contact Us
             </Button>

@@ -17,6 +17,13 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // These pages open on a cream background rather than a banner, so the white
+  // logo and links need a solid bar behind them.
+  const solid =
+    pathname === "/about" ||
+    pathname.startsWith("/blog/") ||
+    pathname.startsWith("/decorations/") ||
+    pathname.startsWith("/tools/");
 
   // Only visible at the very top of the page; hides as soon as you scroll.
   useEffect(() => {
@@ -32,17 +39,17 @@ export default function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 text-cream transition-transform duration-300 ease-out",
-        open
+        open || solid
           ? "bg-ink/95 backdrop-blur-md"
           : "bg-gradient-to-b from-black/50 via-black/15 to-transparent",
         hidden && !open ? "-translate-y-full" : "translate-y-0",
       )}
     >
-      <nav className="flex w-full items-center justify-between px-6 py-4 sm:px-10 lg:px-14">
+      <nav className="flex w-full items-center justify-between px-5 py-4 sm:px-8">
         <Logo className="text-cream" size="lg" showTagline />
 
         {/* Desktop links */}
-        <ul className="font-nav hidden items-center gap-8 lg:flex">
+        <ul className="font-nav hidden items-center gap-8 xl:flex">
           {navLinks.map((link) => {
             const active =
               link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -51,7 +58,7 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   className={cn(
-                    "inline-block text-[12px] font-medium uppercase tracking-[0.16em] text-cream/90 transition-colors hover:text-gold lg:text-[13px]",
+                    "inline-block text-[12px] font-medium uppercase tracking-[0.16em] text-cream/90 transition-colors hover:text-gold",
                     active && "text-gold",
                   )}
                 >
@@ -65,7 +72,7 @@ export default function Navbar() {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen((v) => !v)}
-          className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 text-cream lg:hidden"
+          className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 text-cream xl:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -83,9 +90,9 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="overflow-hidden bg-ink/95 lg:hidden"
+            className="overflow-hidden bg-ink/95 xl:hidden"
           >
-            <ul className="font-nav flex flex-col gap-1 px-6 pb-6 pt-2">
+            <ul className="font-nav flex flex-col gap-1 px-1 pb-6 pt-2 sm:px-4">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link

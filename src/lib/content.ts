@@ -440,12 +440,12 @@ export type WeddingCategory = {
 };
 
 export const weddingCategories: WeddingCategory[] = [
-  { title: "Cruise Weddings", description: "Amidst the ocean, celebrate your day of love in the grand cruise.", image: "https://images.unsplash.com/photo-1548574505-5e239809ee19?w=700&q=70&auto=format&fit=crop", tint: "#E3D5BC" },
-  { title: "Beach Weddings", description: "Beautiful off shores, blue skies, all you desire to tie your note amidst beachy waves.", image: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=70&auto=format&fit=crop", tint: "#E7C9C4" },
-  { title: "Vineyard Weddings", description: "Lush green wineries, to provide you a clique vibe to tie your knot with your soul mate.", image: "https://images.unsplash.com/photo-1533928298208-27ff66555d8d?w=700&q=70&auto=format&fit=crop", tint: "#D9E5DE" },
-  { title: "Intimate Weddings", description: "Tie the knot with the love of your life in a cozy intimate setting.", image: "https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=700&q=70&auto=format&fit=crop", tint: "#DDE2CB" },
-  { title: "Fort Weddings", description: "Royalty & aesthetic grandeur to make your wedding a historic memory.", image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700&q=70&auto=format&fit=crop", tint: "#E6D2B8" },
-  { title: "Mountain Weddings", description: "High hill top chilly weather, special ambience for your celebration.", image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=70&auto=format&fit=crop", tint: "#DADEEF" },
+  { title: "Cruise Weddings", description: "Amidst the ocean, celebrate your day of love in the grand cruise.", image: "https://images.unsplash.com/photo-1548574505-5e239809ee19?w=700&q=70&auto=format&fit=crop", tint: "#E3D4C2" },
+  { title: "Beach Weddings", description: "Beautiful off shores, blue skies, all you desire to tie your note amidst beachy waves.", image: "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=700&q=70&auto=format&fit=crop", tint: "#D8B4B1" },
+  { title: "Vineyard Weddings", description: "Lush green wineries, to provide you a clique vibe to tie your knot with your soul mate.", image: "https://images.unsplash.com/photo-1533928298208-27ff66555d8d?w=700&q=70&auto=format&fit=crop", tint: "#E4F2F0" },
+  { title: "Intimate Weddings", description: "Tie the knot with the love of your life in a cozy intimate setting.", image: "https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=700&q=70&auto=format&fit=crop", tint: "#C8CBB5" },
+  { title: "Fort Weddings", description: "Royalty & aesthetic grandeur to make your wedding a historic memory.", image: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=700&q=70&auto=format&fit=crop", tint: "#EAD5C5" },
+  { title: "Mountain Weddings", description: "High hill top chilly weather, special ambience for your celebration.", image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=700&q=70&auto=format&fit=crop", tint: "#DCE0FF" },
 ];
 
 export type Capability = { title: string; image: string };

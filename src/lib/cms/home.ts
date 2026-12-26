@@ -28,14 +28,22 @@ async function rows(table: string): Promise<any[] | null> {
   return data;
 }
 
+// Card colours in grid order, used when a card has no colour of its own in the
+// admin (blank, or the plain beige that every card used to fall back to).
+const CARD_TINTS = ["#E3D4C2", "#D8B4B1", "#E4F2F0", "#C8CBB5", "#EAD5C5", "#DCE0FF"];
+const PLAIN_TINT = "#f2e9dc";
+
 export const getHomeCategories = cache(async (): Promise<WeddingCategory[]> => {
   const data = await rows("home_categories");
   if (!data || !data.length) return fbCategories;
-  return data.map((r) => ({
+  return data.map((r, i) => ({
     title: r.title,
     description: r.description ?? "",
     image: r.image ?? "",
-    tint: r.tint || "#F2E9DC",
+    tint:
+      r.tint?.trim() && r.tint.trim().toLowerCase() !== PLAIN_TINT
+        ? r.tint.trim()
+        : CARD_TINTS[i % CARD_TINTS.length],
   }));
 });
 

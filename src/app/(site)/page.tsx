@@ -3,7 +3,6 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Hero from "@/components/sections/Hero";
 import IntroFeature from "@/components/sections/IntroFeature";
 import CollageMosaic from "@/components/sections/CollageMosaic";
-import AwardsStrip from "@/components/sections/AwardsStrip";
 import WeddingCategories from "@/components/sections/WeddingCategories";
 import ServicesTiles from "@/components/sections/ServicesTiles";
 import VideoShowcase from "@/components/sections/VideoShowcase";
@@ -31,9 +30,6 @@ export default async function HomePage() {
 
       {/* 3 — Photo collage */}
       <CollageMosaic />
-
-      {/* 4 — As seen in / awards */}
-      <AwardsStrip />
 
       {/* 5 — Wedding categories */}
       <WeddingCategories />

@@ -10,7 +10,6 @@ import PhotoRow from "@/components/sections/PhotoRow";
 import DestinationBlock from "@/components/sections/DestinationBlock";
 import FAQAccordion from "@/components/sections/FAQAccordion";
 import GoogleReviews from "@/components/sections/GoogleReviews";
-import AwardsStrip from "@/components/sections/AwardsStrip";
 import LatestPosts from "@/components/sections/LatestPosts";
 import InstagramStrip from "@/components/sections/InstagramStrip";
 import CTASection from "@/components/sections/CTASection";
@@ -120,8 +119,6 @@ export default async function DestinationPage({
         <SectionHeading eyebrow="Google reviews" title="Words from our clients" />
         <GoogleReviews />
       </Section>
-
-      <AwardsStrip />
 
       <Section tone="cream">
         <SectionHeading eyebrow="Our blogs" title="Planning notes & ideas" />

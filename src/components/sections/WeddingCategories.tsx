@@ -15,7 +15,7 @@ export default async function WeddingCategories() {
       <Container size="wide">
         <div className="text-center">
           <h2 className="font-serif text-3xl uppercase tracking-wide text-ink sm:text-4xl">
-            Wedding Categories
+            Wedding Types &amp; Experiences We Plan
           </h2>
           <div className="mx-auto mt-4 h-px w-16 bg-ink/40" />
         </div>

@@ -12,7 +12,7 @@ export default async function WeddingStories() {
       <Container size="wide">
         <div className="text-center">
           <h2 className="font-serif text-3xl uppercase tracking-wide text-maroon sm:text-4xl">
-            Real Wedding Stories in India
+            Real Wedding Stories
           </h2>
           <p className="mt-2 text-ink-soft">Special Moments</p>
         </div>

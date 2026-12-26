@@ -18,7 +18,7 @@ export default async function InstagramStrip() {
   return (
     <div className="mt-12">
       {posts.length > 0 ? (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="flex flex-wrap justify-center gap-6">
           {posts.slice(0, 8).map((url) => (
             <InstagramEmbedPost key={url} url={url} />
           ))}

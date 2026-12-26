@@ -44,7 +44,12 @@ export default function InstagramEmbedPost({ url }: { url: string }) {
   }, [url]);
 
   return (
-    <div ref={ref} className="flex justify-center overflow-hidden rounded-2xl bg-white">
+    // Every card is the same size; taller posts are trimmed at the bottom (likes
+    // and comment box). 340px keeps the embed above Instagram's 326px minimum.
+    <div
+      ref={ref}
+      className="flex h-[500px] w-full max-w-[340px] items-start justify-center overflow-hidden rounded-2xl bg-white [&_iframe]:m-0! [&_iframe]:min-w-0!"
+    >
       <blockquote
         className="instagram-media"
         data-instgrm-permalink={url}

@@ -6,6 +6,7 @@ import CollageMosaic from "@/components/sections/CollageMosaic";
 import WeddingCategories from "@/components/sections/WeddingCategories";
 import ServicesTiles from "@/components/sections/ServicesTiles";
 import VideoShowcase from "@/components/sections/VideoShowcase";
+import PlannerIntro from "@/components/sections/PlannerIntro";
 import WeddingStories from "@/components/sections/WeddingStories";
 import InspirationGallery from "@/components/sections/InspirationGallery";
 import TestimonialVideos from "@/components/sections/TestimonialVideos";
@@ -39,6 +40,8 @@ export default async function HomePage() {
 
       {/* 7 — Signature film band */}
       <VideoShowcase />
+
+      <PlannerIntro />
 
       {/* 8 — Our work / wedding stories */}
       <WeddingStories />

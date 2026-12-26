@@ -9,7 +9,7 @@ import { getPortfolio } from "@/lib/cms/content";
 import { getPageBanner } from "@/lib/cms/home";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: "Wedding Stories",
   description:
     "Explore Ashraya Events' portfolio of weddings, destination celebrations, corporate events and parties.",
 };

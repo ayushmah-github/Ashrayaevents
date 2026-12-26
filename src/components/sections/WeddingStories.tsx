@@ -11,8 +11,10 @@ export default async function WeddingStories() {
     <section className="bg-cream py-14 sm:py-20 lg:py-28">
       <Container size="wide">
         <div className="text-center">
-          <h2 className="font-serif text-4xl text-maroon sm:text-5xl">Wedding Stories</h2>
-          <p className="mt-2 text-ink-soft">Special moments we&rsquo;ve had the joy of creating.</p>
+          <h2 className="font-serif text-3xl uppercase tracking-wide text-maroon sm:text-4xl">
+            Real Wedding Stories in India
+          </h2>
+          <p className="mt-2 text-ink-soft">Special Moments</p>
         </div>
 
         <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">

@@ -10,7 +10,7 @@ const DEFAULT_TITLE =
 const OLD_TITLE =
   "Experience royal elegance with a wedding planner devoted to timeless Indian celebrations.";
 // Markdown: **bold**, *italic* and [links](/path) work here and in the admin.
-const DEFAULT_BODY = `We at **Ashraya Events** pride ourselves on *creating wedding experiences that will forever be etched in everyone\u2019s memory* through our portrayal of the true character of each couple. By incorporating your distinct style, personality, and vision into the event, we make sure your memorable experience matches who you are. We pride ourselves on being one of the [top 10 wedding planners in India](/contact), providing a range of services from **luxurious weddings** to **destination weddings** and majestic Indian weddings all around the world. Whatever you have in mind for your special day, be it a cozy and intimate wedding ceremony among family and close friends, a luxurious and extravagant wedding ceremony, or a **majestic royal Indian wedding ceremony**, our expert team will make your dreams come true. Our wedding planners will handle everything for you in detail to **create your dream wedding** without you having to worry about anything. From choosing the right venue to planning the decor, entertainment, catering, and logistics, everything is planned by us.`;
+const DEFAULT_BODY = `We at **Ashraya Events** pride ourselves on *creating wedding experiences that will forever be etched in everyone\u2019s memory* by capturing the true character, style, and vision of each couple. As one of the [top 10 wedding planners in India](/contact), we offer a full range of services for **luxurious**, **destination**, and majestic Indian weddings around the world. Whatever you have in mind for your special day whether a cozy, intimate ceremony with family and close friends, an extravagant celebration, or a **royal Indian wedding** our expert team will make your dreams come true. From choosing the right venue to planning the decor, entertainment, catering, and logistics, we handle every detail so you don\u2019t have to worry about a thing.`;
 // The previous default opened like this. If it was saved in the admin as-is,
 // use the new text.
 const OLD_BODY_START = "Ashraya Events delivers exceptional wedding experiences";
@@ -66,7 +66,7 @@ export default async function IntroFeature() {
           </Reveal>
 
           <Reveal delayIndex={1} className="col-span-2 mt-4 lg:col-span-1 lg:col-start-3 lg:row-start-2 lg:mt-0">
-            <div className="space-y-5 font-serif text-lg leading-[1.75] text-[#3a3a3a] xl:text-[1.2rem] [&_a]:font-semibold [&_a]:text-[#1f2a5c] [&_a]:underline [&_strong]:font-bold">
+            <div className="space-y-5 font-serif text-base leading-[1.75] text-[#3a3a3a] xl:text-[1.05rem] [&_a]:font-semibold [&_a]:text-[#1f2a5c] [&_a]:underline [&_strong]:font-bold">
               <ReactMarkdown>{body}</ReactMarkdown>
             </div>
           </Reveal>

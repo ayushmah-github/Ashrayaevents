@@ -35,7 +35,7 @@ export default async function TestimonialVideos() {
           </div>
         </Reveal>
 
-        <h3 className="mt-16 text-center font-display text-3xl text-ink sm:text-4xl">
+        <h3 className="mt-16 text-center font-serif text-3xl text-ink sm:text-4xl">
           {site.name} Testimonials
         </h3>
         <div className="mt-10 grid gap-6 md:grid-cols-2">

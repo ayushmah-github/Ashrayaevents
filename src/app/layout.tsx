@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope, Allura, Montserrat, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, Manrope, Allura, Montserrat } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
 
@@ -23,13 +23,6 @@ const allura = Allura({
   variable: "--font-allura",
   subsets: ["latin"],
   weight: "400",
-  display: "swap",
-});
-
-// Section headings.
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
   display: "swap",
 });
 
@@ -91,7 +84,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${manrope.variable} ${allura.variable} ${montserrat.variable} ${playfair.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${manrope.variable} ${allura.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-cream text-ink">
         <script dangerouslySetInnerHTML={{ __html: tabletDesktopView }} />

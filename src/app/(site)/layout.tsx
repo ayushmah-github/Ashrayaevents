@@ -8,7 +8,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   return (
     <>
       <Navbar />
-      <main className="flex-1">{children}</main>
+      <main className="site-copy flex-1">{children}</main>
       <Footer />
       <ChatWidget />
     </>

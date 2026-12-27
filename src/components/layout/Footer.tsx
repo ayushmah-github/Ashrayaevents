@@ -11,7 +11,7 @@ export default async function Footer() {
   const domesticPages = cityPages.filter((p) => p.region !== "International");
   const internationalPages = cityPages.filter((p) => p.region === "International");
   return (
-    <footer className="bg-maroon-dark text-cream/80">
+    <footer className="site-copy bg-maroon-dark text-cream/80">
       <Container className="py-16" size="wide">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}

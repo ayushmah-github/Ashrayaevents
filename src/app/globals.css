@@ -26,7 +26,6 @@
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-signature: var(--font-allura), "Brush Script MT", cursive;
-  --font-display: var(--font-playfair), Georgia, serif;
   --font-nav: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 
   /* Motion / shape */
@@ -66,9 +65,13 @@
     font-weight: 500;
     letter-spacing: -0.01em;
   }
-  h1,
-  h2 {
-    font-family: var(--font-display);
+  /* Public-site body copy uses the same serif as the headings. Cormorant is
+     small for its size, so font-size-adjust enlarges it to stay readable.
+     Utility classes (eyebrow, font-nav) still override the family. */
+  .site-copy
+    :where(p:not(.eyebrow, .font-nav), li:not(.font-nav), blockquote, div.leading-relaxed) {
+    font-family: var(--font-serif);
+    font-size-adjust: 0.46;
   }
   ::selection {
     background: var(--color-gold);

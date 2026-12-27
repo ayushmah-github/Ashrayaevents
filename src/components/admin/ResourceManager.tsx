@@ -331,6 +331,7 @@ function FieldInput({
       )}
       {field.type === "image" && <ImageInput value={value} onChange={onChange} />}
       {field.type === "media" && <ImageInput value={value} onChange={onChange} allowVideo />}
+      {field.type === "video" && <ImageInput value={value} onChange={onChange} videoOnly />}
       {field.type === "list" && <ListInput value={value} onChange={onChange} />}
       {field.type === "imagelist" && <ImageListInput value={value} onChange={onChange} />}
       {field.type === "statlist" && <StatListInput value={value} onChange={onChange} />}
@@ -387,10 +388,12 @@ function ImageInput({
   value,
   onChange,
   allowVideo = false,
+  videoOnly = false,
 }: {
   value?: string;
   onChange: (v: string) => void;
   allowVideo?: boolean;
+  videoOnly?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   async function pick(e: React.ChangeEvent<HTMLInputElement>) {
@@ -414,14 +417,14 @@ function ImageInput({
         <img src={value} alt="" className="h-20 w-20 rounded-lg object-cover" />
       ) : (
         <div className="flex h-20 w-20 items-center justify-center rounded-lg bg-sand text-xs text-ink-soft">
-          {allowVideo ? "Empty" : "No image"}
+          {videoOnly ? "No video" : allowVideo ? "Empty" : "No image"}
         </div>
       )}
       <label className="cursor-pointer rounded-full border border-maroon/30 px-4 py-2 text-sm font-medium text-maroon hover:bg-maroon hover:text-cream">
         {busy ? "Uploading…" : value ? "Replace" : "Upload"}
         <input
           type="file"
-          accept={allowVideo ? "image/*,video/mp4,video/webm" : "image/*"}
+          accept={videoOnly ? "video/mp4,video/webm" : allowVideo ? "image/*,video/mp4,video/webm" : "image/*"}
           className="hidden"
           onChange={pick}
         />

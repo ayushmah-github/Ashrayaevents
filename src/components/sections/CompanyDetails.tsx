@@ -12,15 +12,15 @@ export default function CompanyDetails() {
     <div className="grid gap-10 lg:grid-cols-2">
       <Reveal>
         <p className="eyebrow text-gold-dark">Ashraya Events</p>
-        <h2 className="mt-4 text-4xl text-ink sm:text-5xl text-balance">
+        <h2 className="mt-4 text-3xl text-[#262626] sm:text-4xl text-balance">
           A home for your events.
         </h2>
-        <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">
+        <p className="mt-5 max-w-md font-serif text-base leading-relaxed text-[#3a3a3a]">
           Reach out any time — we&rsquo;d love to hear about your celebration and
           show you how we can bring it to life.
         </p>
 
-        <ul className="mt-8 space-y-4 text-ink">
+        <ul className="mt-8 space-y-3 font-serif text-base leading-relaxed text-[#3a3a3a]">
           {site.contact.phones.map((p) => (
             <Row key={p.href} label="Call" value={p.display} href={p.href} />
           ))}
@@ -63,8 +63,8 @@ export default function CompanyDetails() {
 
 function Row({ label, value, href }: { label: string; value: string; href?: string }) {
   return (
-    <li className="flex gap-4">
-      <span className="w-16 flex-none text-xs font-semibold uppercase tracking-wider text-ink-soft">
+    <li className="flex flex-col sm:flex-row sm:items-baseline sm:gap-4">
+      <span className="w-20 flex-none text-xs font-semibold uppercase tracking-wider text-ink-soft">
         {label}
       </span>
       {href ? (

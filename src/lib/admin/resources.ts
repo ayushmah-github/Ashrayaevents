@@ -16,6 +16,7 @@ export type FieldType =
   | "reference"
   | "image"
   | "media"
+  | "video"
   | "list"
   | "imagelist"
   | "statlist"
@@ -490,7 +491,7 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "collage_images", label: "Home collage photos (grid — upload each tile)", type: "imagelist", help: "Upload 10 photos, in order. Photo 2 and photo 10 are wide; 4 and 6 are tall. An 11th photo is not shown; 12 or more add rows below." },
       { name: "collage_image", label: "OR: single ready-made collage banner", type: "image", help: "Only used if the grid above is empty — one pre-made image spanning the whole section instead of a tiled grid." },
       { name: "about_image", label: "About page image", type: "image" },
-      { name: "hero_video", label: "Hero background video URL (optional)", type: "text", help: "e.g. a public .mp4 URL. Leave blank for the photo slideshow." },
+      { name: "hero_video", label: "Top banner video (replaces the slideshow)", type: "video", help: "Upload an MP4 or WebM. It plays on repeat without sound in place of the photos. Keep it short (under 50 MB), then press Save. Remove it to go back to the photos." },
       { name: "video_poster", label: "Film band photo or video", type: "media", help: "Upload a photo, or an MP4 / WebM video that plays on repeat without sound. Keep videos short (under 50 MB), then press Save." },
       { name: "youtube_ids", label: "Testimonial YouTube videos", type: "list", help: "Paste the full YouTube link (e.g. https://youtu.be/abc123) — one per row." },
     ],

@@ -14,7 +14,7 @@ export default async function VideoShowcase() {
   // An uploaded video plays on its own; a photo stays as the poster.
   const isVideo = isVideoUrl(media);
   const poster = isVideo ? undefined : media;
-  const videoSrc = isVideo ? media : settings.heroVideo || "/video/showreel.mp4";
+  const videoSrc = isVideo ? media : "/video/showreel.mp4";
   return (
     <section className="relative min-h-[70vh] overflow-hidden">
       <video

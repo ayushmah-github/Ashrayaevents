@@ -184,7 +184,7 @@ function PhotoCredits() {
 export default function DestinationGuide() {
   const half = Math.ceil(faqs.length / 2);
   return (
-    <section className="bg-sand pb-14 sm:pb-20 lg:pb-28">
+    <section className="bg-sand py-14 sm:py-20 lg:py-28">
       <Container size="wide">
         <h2 className={heading}>Best Wedding Destinations in India</h2>
         <div className={copy}>

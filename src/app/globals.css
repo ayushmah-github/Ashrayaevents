@@ -42,6 +42,8 @@
   body {
     background: var(--color-cream);
     color: var(--color-ink);
+    /* Cormorant defaults to old-style figures; show full-height numbers everywhere. */
+    font-variant-numeric: lining-nums;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;

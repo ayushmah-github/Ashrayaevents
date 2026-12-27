@@ -33,6 +33,7 @@ export default function Hero({ images, videoSrc }: { images?: string[]; videoSrc
     return (
       <section className="relative h-[100svh] w-full overflow-hidden">
         <video
+          key={heroVideo}
           className="absolute inset-0 h-full w-full object-cover"
           autoPlay
           muted
@@ -40,7 +41,7 @@ export default function Hero({ images, videoSrc }: { images?: string[]; videoSrc
           playsInline
           poster={SLIDES[0]}
         >
-          <source src={heroVideo} type="video/mp4" />
+          <source src={heroVideo} type={heroVideo.includes(".webm") ? "video/webm" : "video/mp4"} />
         </video>
         <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/45 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/40 to-transparent" />

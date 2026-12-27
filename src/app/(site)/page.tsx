@@ -49,19 +49,19 @@ export default async function HomePage() {
       {/* 9 — Inspiration for wedding frames */}
       <InspirationGallery inspirationTabs={inspirationTabs} />
 
+      <DestinationGuide />
+
+      {/* 12 — Company details + map */}
+      <Section tone="cream">
+        <CompanyDetails />
+      </Section>
+
       {/* 10 — Journey + video testimonials */}
       <TestimonialVideos />
 
       {/* 11 — Instagram */}
       <Section tone="sand" containerSize="wide">
         <InstagramStrip />
-      </Section>
-
-      <DestinationGuide />
-
-      {/* 12 — Company details + map */}
-      <Section tone="cream">
-        <CompanyDetails />
       </Section>
 
       <CTASection />

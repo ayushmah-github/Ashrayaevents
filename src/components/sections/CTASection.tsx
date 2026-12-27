@@ -13,31 +13,26 @@ export default function CTASection({
   subtitle?: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-maroon py-14 sm:py-20 lg:py-28 text-cream">
+    <section className="relative overflow-hidden bg-sand py-14 sm:py-20 lg:py-28 text-ink">
       <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
       <Container className="relative text-center">
         <Reveal>
-          <p className="eyebrow text-gold-light">Ready when you are</p>
+          <p className="eyebrow text-gold-dark">Ready when you are</p>
           <h2 className="mx-auto mt-5 max-w-2xl text-4xl text-balance sm:text-5xl">{title}</h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-cream/80">{subtitle}</p>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-ink-soft">{subtitle}</p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Button href="/estimate" variant="gold" size="lg">
               Get an Estimate
             </Button>
-            <Button
-              href="/contact"
-              variant="outline"
-              size="lg"
-              className="border-cream/50! text-cream! hover:border-cream! hover:bg-cream! hover:text-maroon!"
-            >
+            <Button href="/contact" variant="outline" size="lg">
               Contact Us
             </Button>
             <a
               href={whatsappLink(site.contact.whatsapp, "Hi Ashraya Events! I'd love to plan an event.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-cream/90 underline-offset-4 hover:text-gold hover:underline"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-maroon underline-offset-4 hover:text-maroon-dark hover:underline"
             >
               or WhatsApp us →
             </a>

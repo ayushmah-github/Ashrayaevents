@@ -52,12 +52,12 @@ export default async function HomePage() {
       {/* 10 — Journey + video testimonials */}
       <TestimonialVideos />
 
-      <DestinationGuide />
-
       {/* 11 — Instagram */}
       <Section tone="sand" containerSize="wide">
         <InstagramStrip />
       </Section>
+
+      <DestinationGuide />
 
       {/* 12 — Company details + map */}
       <Section tone="cream">

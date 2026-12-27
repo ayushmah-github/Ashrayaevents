@@ -1,0 +1,67 @@
+{
+  "jaipur": {
+    "author": "Marcin Białek",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_2011.jpg"
+  },
+  "udaipur": {
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191207_City_Palace,_Udaipur_1701_7325.jpg"
+  },
+  "chandigarh": {
+    "author": "Original: Biswarup Ganguly Derivative work: UnpetitproleX",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shikara_-_Sukhna_Lake_-_Chandigarh_2016-08-07_(edit).jpg"
+  },
+  "jodhpur": {
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191210_Mehrangarh_Fort,_Jodhpur_1016_7834.jpg"
+  },
+  "mussoorie": {
+    "author": "Michael Scalet from India",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Mussoorie,_Uttarakhand.jpg"
+  },
+  "jaisalmer": {
+    "author": "Clément Bardot",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Jaisalmer_Fort,_India.jpg"
+  },
+  "rambagh": {
+    "author": "Chainwit.",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg"
+  },
+  "udaivilas": {
+    "author": "McKay Savage from London, UK",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:India_-_Udaipur_-_045_-_The_central_courtyear_of_the_Udaivilas_Oberoi_Resort_(1060223032).jpg"
+  },
+  "lake-palace": {
+    "author": "Navneet Sharma",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Lake_Palace_Udaipur_from_City_Palace.jpg"
+  },
+  "umaid": {
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20191210_Umaid_Bhawan_Palace,_Jodhpur,_1326_7977.jpg"
+  },
+  "taj-mumbai": {
+    "author": "Joe Ravi",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Palace_Hotel.jpg"
+  },
+  "samode": {
+    "author": "Walter Schärer",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Samode_Palace_main_entrance_stairs_-_panoramio.jpg"
+  },
+  "kumarakom": {
+    "author": "നിരക്ഷരൻ",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kumarakom_lake_resort_entrance.jpg"
+  }
+}

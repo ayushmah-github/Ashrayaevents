@@ -14,8 +14,10 @@ export default function PlannerIntro() {
             Luxury &amp; Destination Weddings
           </h2>
           <div className="pt-8 text-center md:pl-10 md:pt-0 md:text-left lg:pl-16">
-            <p className="font-serif text-3xl italic leading-snug text-ink lg:text-4xl lg:leading-snug">
-              Our Team of Professional Wedding Planners Will Come to Your Help
+            {/* Always two lines: each half is its own unwrappable row. */}
+            <p className="whitespace-nowrap font-serif text-base italic min-[360px]:text-lg min-[390px]:text-xl leading-snug text-ink md:text-lg lg:text-2xl xl:text-3xl xl:leading-snug">
+              <span className="block">Our Team of Professional Wedding</span>
+              <span className="block">Planners Will Come to Your Help</span>
             </p>
             <Link
               href="/how-it-works"
@@ -27,14 +29,28 @@ export default function PlannerIntro() {
         </Reveal>
 
         <Reveal>
-          <p className="mt-12 text-center font-serif text-xl leading-relaxed text-ink-soft">
-            From the very first conversation, we focus on understanding your vision,
-            your style, your traditions and the story behind your celebration. As your{" "}
+          <p className="mx-auto mt-10 max-w-5xl text-center font-serif text-base leading-relaxed text-ink-soft">
+            From the very first conversation, our focus is on understanding your
+            vision, style, traditions, and the story behind your celebration. As the{" "}
             <Link href="/contact" className="font-semibold text-maroon underline">
-              wedding planner in India
+              best wedding planner in India
             </Link>
-            , {site.name} turns that into a celebration that feels entirely your own,
-            from the first idea to the final farewell.
+            , {site.name}{" "}transforms your ideas into thoughtfully curated experiences
+            where every detail is planned with creativity, precision, and care.
+            Founded in Delhi in 2020, we have planned and executed 100+ weddings
+            across India and international destinations. From intimate celebrations
+            and elegant mountain weddings to luxurious destination and royal Indian
+            weddings, our team creates experiences that reflect each couple&rsquo;s
+            personality and vision. We intentionally accept only 12-15 weddings each
+            year, allowing our team to remain closely involved with every couple
+            throughout the planning journey. From destination and venue selection to
+            wedding design and décor, vendor management, hospitality, logistics, and
+            on-ground execution, we bring every element together through one seamless
+            planning process. With over 6 years of experience and a personalised
+            approach to every celebration, {site.name} is a trusted choice for couples
+            looking for a luxury wedding planner in India, an experienced destination
+            wedding planner, or a dedicated team to plan their wedding in India from
+            anywhere in the world.
           </p>
         </Reveal>
       </Container>

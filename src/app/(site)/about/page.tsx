@@ -313,13 +313,8 @@ export default async function AboutPage() {
 
       {/* Instagram */}
       {instagramSection.isPublished && (
-        <Section tone="cream">
-          <SectionHeading
-            eyebrow={instagramSection.subtitle || "Follow along"}
-            title={instagramSection.title || "Moments, as they happen"}
-            intro={instagramSection.bodyMarkdown}
-          />
-          <InstagramStrip />
+        <Section tone="cream" containerSize="wide">
+          <InstagramStrip title={instagramSection.title || "Moments, as they happen"} />
         </Section>
       )}
 

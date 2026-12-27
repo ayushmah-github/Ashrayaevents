@@ -1,5 +1,4 @@
 import Section from "@/components/ui/Section";
-import SectionHeading from "@/components/ui/SectionHeading";
 import Hero from "@/components/sections/Hero";
 import IntroFeature from "@/components/sections/IntroFeature";
 import CollageMosaic from "@/components/sections/CollageMosaic";
@@ -53,8 +52,7 @@ export default async function HomePage() {
       <TestimonialVideos />
 
       {/* 11 — Instagram */}
-      <Section tone="sand">
-        <SectionHeading eyebrow="Follow along" title="Follow us on Instagram" />
+      <Section tone="sand" containerSize="wide">
         <InstagramStrip />
       </Section>
 

@@ -126,8 +126,7 @@ export default async function DestinationPage({
       </Section>
 
       <Section tone="cream" className="pt-0 sm:pt-0 lg:pt-0">
-        <SectionHeading eyebrow="Follow along" title="Moments, as they happen" />
-        <InstagramStrip />
+        <InstagramStrip title="Moments, as they happen" />
       </Section>
 
       <CTASection

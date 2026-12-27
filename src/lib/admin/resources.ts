@@ -493,8 +493,6 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "hero_video", label: "Hero background video URL (optional)", type: "text", help: "e.g. a public .mp4 URL. Leave blank for the photo slideshow." },
       { name: "video_poster", label: "Film band photo or video", type: "media", help: "Upload a photo, or an MP4 / WebM video that plays on repeat without sound. Keep videos short (under 50 MB), then press Save." },
       { name: "youtube_ids", label: "Testimonial YouTube videos", type: "list", help: "Paste the full YouTube link (e.g. https://youtu.be/abc123) — one per row." },
-      { name: "instagram_posts", label: "Instagram posts", type: "list", help: "Paste Instagram post/reel links (e.g. https://www.instagram.com/p/xxxx/) — one per row." },
-      { name: "instagram_embed", label: "Instagram widget embed URL (optional)", type: "text", help: "Advanced: a SnapWidget/Behold embed URL. Leave blank if using the posts above." },
     ],
   },
 };

@@ -4,6 +4,9 @@ import Reveal from "@/components/ui/Reveal";
 import { getSiteSettings } from "@/lib/cms/content";
 
 const DEFAULT_TITLE =
+  "Best Wedding Planner in New Delhi, India for Luxury, Destination & Royal Indian Weddings";
+// The previous default. If it was saved in the admin as-is, use the new one.
+const OLD_TITLE =
   "Experience royal elegance with a wedding planner devoted to timeless Indian celebrations.";
 const DEFAULT_BODY =
   "Ashraya Events delivers exceptional wedding experiences that capture the unique essence of each couple through their style and personality. As a trusted name in event planning, we design elegant celebrations and magnificent destination weddings across India and abroad.\n\nWhether you dream of an intimate ceremony or an extraordinary royal wedding, our planners bring it to life — from concept and venue to décor, hospitality and flawless on-the-day coordination. We believe a wedding is a once-in-a-lifetime experience that should reflect the joy of two families coming together, and leave every guest with memories they'll cherish for a lifetime.";
@@ -13,19 +16,20 @@ const DEFAULT_IMG2 =
   "https://images.unsplash.com/photo-1533928298208-27ff66555d8d?w=900&q=75&auto=format&fit=crop";
 
 /**
- * "Experience royal elegance…" — Shaandaar-style editorial layout: image 1
+ * Home intro — Shaandaar-style editorial layout: image 1
  * top-left, wide heading top-right, image 2 centre & lower, narrow copy far
  * right. All fields editable in the admin (Site Settings).
  */
 export default async function IntroFeature() {
   const s = await getSiteSettings();
-  const title = s.introTitle || DEFAULT_TITLE;
+  const saved = s.introTitle?.trim();
+  const title = saved && saved !== OLD_TITLE ? saved : DEFAULT_TITLE;
   const body = s.introBody || DEFAULT_BODY;
   const img1 = s.introImage1 || DEFAULT_IMG1;
   const img2 = s.introImage2 || DEFAULT_IMG2;
 
   return (
-    <section className="bg-cream py-14 sm:py-20 lg:py-28">
+    <section className="bg-cream py-12 sm:py-16 lg:py-20">
       <Container size="wide">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           {/* Left — two separate, staggered images */}
@@ -55,11 +59,10 @@ export default async function IntroFeature() {
 
           {/* Right — heading + copy */}
           <Reveal delayIndex={1}>
-            <p className="eyebrow text-gold-dark">Royal elegance</p>
-            <h2 className="mt-5 text-4xl leading-tight text-ink text-balance sm:text-5xl">
+            <h1 className="mb-5 font-serif text-[2rem] leading-[1.2] text-[#262626] text-balance">
               {title}
-            </h2>
-            <div className="rule-gold mt-7 w-24" />
+            </h1>
+            <div className="rule-gold w-24" />
             <div className="mt-7 space-y-4 lg:max-w-xl whitespace-pre-line text-lg leading-relaxed text-ink-soft">
               {body}
             </div>

@@ -21,17 +21,17 @@ export const site = {
   url: "https://ashrayaevents.com",
 
   contact: {
-    // [PLACEHOLDER] real details from the client
-    phone: "+91 00000 00000",
-    phoneHref: "tel:+910000000000",
-    whatsapp: "910000000000", // digits only, country code first — for wa.me link
-    email: "hello@ashrayaevents.com",
-    // [PLACEHOLDER] city/base location
-    city: "India",
-    address: "[PLACEHOLDER] Studio address, City, State",
-    // Google Maps embed src — replace with the client's real place embed URL
-    mapEmbedSrc:
-      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.!2d72.8!3d19.0!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z!5e0!3m2!1sen!2sin!4v0000000000000",
+    phones: [
+      { display: "+91 98734 06063", href: "tel:+919873406063" },
+      { display: "+91 93116 04511", href: "tel:+919311604511" },
+    ],
+    whatsapp: "919873406063", // digits only, country code first — for wa.me link
+    emails: ["Ashrayaeventsbykaran@gmail.com", "Ashrayaeventsbymanish@gmail.com"],
+    city: "New Delhi",
+    address: "101, NH-19, CRRI, Ishwar Nagar, Okhla, New Delhi, Delhi 110020",
+    // The studio's Google Maps listing, used for the address link and the map
+    mapUrl: "https://maps.google.com/maps?cid=3499704706273970934",
+    mapEmbedSrc: "https://maps.google.com/maps?cid=3499704706273970934&output=embed",
   },
 
   social: {

@@ -35,10 +35,14 @@ export default async function ContactPage() {
             </p>
 
             <ul className="mt-8 space-y-5">
-              <ContactRow label="Phone" value={site.contact.phone} href={site.contact.phoneHref} icon="✆" />
-              <ContactRow label="Email" value={site.contact.email} href={`mailto:${site.contact.email}`} icon="✉" />
+              {site.contact.phones.map((p) => (
+                <ContactRow key={p.href} label="Phone" value={p.display} href={p.href} icon="✆" />
+              ))}
+              {site.contact.emails.map((email) => (
+                <ContactRow key={email} label="Email" value={email} href={`mailto:${email}`} icon="✉" />
+              ))}
               <ContactRow label="Instagram" value={site.social.instagramHandle} href={site.social.instagram} icon="◎" />
-              <ContactRow label="Location" value={site.contact.address} icon="⌖" />
+              <ContactRow label="Location" value={site.contact.address} href={site.contact.mapUrl} icon="⌖" />
             </ul>
 
             <a
@@ -89,9 +93,9 @@ function ContactRow({
       <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-gold/15 text-gold-dark">
         {icon}
       </span>
-      <span>
+      <span className="min-w-0">
         <span className="block text-xs uppercase tracking-wider text-ink-soft">{label}</span>
-        <span className="text-ink">{value}</span>
+        <span className="text-ink [overflow-wrap:anywhere]">{value}</span>
       </span>
     </>
   );

@@ -68,17 +68,30 @@ export default async function Footer() {
               Get in touch
             </h3>
             <ul className="mt-5 space-y-3 text-sm">
+              {site.contact.phones.map((p) => (
+                <li key={p.href}>
+                  <a href={p.href} className="hover:text-gold">
+                    {p.display}
+                  </a>
+                </li>
+              ))}
+              {site.contact.emails.map((email) => (
+                <li key={email}>
+                  <a href={`mailto:${email}`} className="break-all hover:text-gold">
+                    {email}
+                  </a>
+                </li>
+              ))}
               <li>
-                <a href={site.contact.phoneHref} className="hover:text-gold">
-                  {site.contact.phone}
+                <a
+                  href={site.contact.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-cream/70 hover:text-gold"
+                >
+                  {site.contact.address}
                 </a>
               </li>
-              <li>
-                <a href={`mailto:${site.contact.email}`} className="hover:text-gold">
-                  {site.contact.email}
-                </a>
-              </li>
-              <li className="text-cream/70">{site.contact.address}</li>
             </ul>
           </div>
         </div>

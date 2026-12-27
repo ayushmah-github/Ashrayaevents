@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 /* ============================================================================
  * CONTENT — Ashraya Events
  * ----------------------------------------------------------------------------
@@ -566,8 +567,8 @@ export const destinationPages: DestinationPage[] = [
       "https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=900&q=70&auto=format&fit=crop",
     ],
     officeName: "Ashraya Events — Wedding Planners in Delhi NCR",
-    officeAddress: "[PLACEHOLDER] Add your Delhi NCR office address from the admin panel.",
-    officePhone: "[PLACEHOLDER] +91 00000 00000",
+    officeAddress: site.contact.address,
+    officePhone: site.contact.phones.map((p) => p.display).join(", "),
     seoTitle: "Wedding Planners in Delhi NCR | Ashraya Events",
     seoDescription:
       "Luxury and destination wedding planners in Delhi NCR. Venue sourcing, décor, catering, hospitality and full on-ground execution across Delhi, Gurugram, Noida and Faridabad.",

@@ -21,9 +21,13 @@ export default function CompanyDetails() {
         </p>
 
         <ul className="mt-8 space-y-4 text-ink">
-          <Row label="Call" value={site.contact.phone} href={site.contact.phoneHref} />
-          <Row label="Email" value={site.contact.email} href={`mailto:${site.contact.email}`} />
-          <Row label="Studio" value={site.contact.address} />
+          {site.contact.phones.map((p) => (
+            <Row key={p.href} label="Call" value={p.display} href={p.href} />
+          ))}
+          {site.contact.emails.map((email) => (
+            <Row key={email} label="Email" value={email} href={`mailto:${email}`} />
+          ))}
+          <Row label="Studio" value={site.contact.address} href={site.contact.mapUrl} />
           {/* [PLACEHOLDER] real working hours */}
           <Row label="Hours" value="Mon–Sat, 10am – 7pm" />
         </ul>
@@ -64,7 +68,7 @@ function Row({ label, value, href }: { label: string; value: string; href?: stri
         {label}
       </span>
       {href ? (
-        <a href={href} className="hover:text-gold-dark">{value}</a>
+        <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="min-w-0 hover:text-gold-dark [overflow-wrap:anywhere]">{value}</a>
       ) : (
         <span>{value}</span>
       )}

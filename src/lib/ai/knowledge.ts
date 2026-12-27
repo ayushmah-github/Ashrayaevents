@@ -52,8 +52,8 @@ ${serviceLines}
 Enquiry → Consultation → Planning → Execution. We handle venue, décor, catering, entertainment, guest logistics and on-day management.
 
 ## Contact
-Phone: ${site.contact.phone}
-Email: ${site.contact.email}
+Phone: ${site.contact.phones.map((p) => p.display).join(", ")}
+Email: ${site.contact.emails.join(", ")}
 Instagram: ${site.social.instagramHandle}
 Based in: ${site.contact.city}
 

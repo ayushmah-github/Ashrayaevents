@@ -481,7 +481,7 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "tagline", label: "Tagline", type: "text" },
       { name: "hero_images", label: "Hero slideshow images", type: "imagelist" },
       { name: "intro_title", label: "Intro heading (home)", type: "textarea", help: "The big heading beside the two intro photos. Leave blank for the default." },
-      { name: "intro_body", label: "Intro paragraph (home)", type: "textarea" },
+      { name: "intro_body", label: "Intro paragraph (home)", type: "textarea", help: "Leave a blank line between paragraphs. Use **bold**, *italic* and [link text](/contact). Leave empty for the default." },
       { name: "intro_image_1", label: "Intro image 1 (top-left)", type: "image" },
       { name: "intro_image_2", label: "Intro image 2 (centre)", type: "image" },
       { name: "story_title", label: "Story heading", type: "text" },

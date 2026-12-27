@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ReactMarkdown from "react-markdown";
 import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import { getSiteSettings } from "@/lib/cms/content";
@@ -8,63 +9,67 @@ const DEFAULT_TITLE =
 // The previous default. If it was saved in the admin as-is, use the new one.
 const OLD_TITLE =
   "Experience royal elegance with a wedding planner devoted to timeless Indian celebrations.";
-const DEFAULT_BODY =
-  "Ashraya Events delivers exceptional wedding experiences that capture the unique essence of each couple through their style and personality. As a trusted name in event planning, we design elegant celebrations and magnificent destination weddings across India and abroad.\n\nWhether you dream of an intimate ceremony or an extraordinary royal wedding, our planners bring it to life — from concept and venue to décor, hospitality and flawless on-the-day coordination. We believe a wedding is a once-in-a-lifetime experience that should reflect the joy of two families coming together, and leave every guest with memories they'll cherish for a lifetime.";
+// Markdown: **bold**, *italic* and [links](/path) work here and in the admin.
+const DEFAULT_BODY = `We at **Ashraya Events** take pride in *creating wedding experiences that stay in everyone\u2019s memory for years*, shaped around the true character of each couple. By weaving your style, personality and vision into every detail, we make sure the celebration feels like you. As [wedding planners in India](/contact), we plan everything from **luxury weddings** to **destination weddings** and grand Indian celebrations.
+
+Whether you have in mind a warm, intimate ceremony with family and close friends, a lavish celebration, or a **majestic royal Indian wedding**, our team will bring it to life. We look after the details so you can **create your dream wedding** without the worry, from choosing the venue to planning the décor, entertainment, catering and hospitality.`;
+// The previous default opened like this. If it was saved in the admin as-is,
+// use the new text.
+const OLD_BODY_START = "Ashraya Events delivers exceptional wedding experiences";
 const DEFAULT_IMG1 =
   "https://images.unsplash.com/photo-1519741497674-611481863552?w=1000&q=75&auto=format&fit=crop";
 const DEFAULT_IMG2 =
   "https://images.unsplash.com/photo-1533928298208-27ff66555d8d?w=900&q=75&auto=format&fit=crop";
 
 /**
- * Home intro — Shaandaar-style editorial layout: image 1
- * top-left, wide heading top-right, image 2 centre & lower, narrow copy far
- * right. All fields editable in the admin (Site Settings).
+ * Home intro. On desktop: a tall photo on the left, the heading across the top
+ * of the other two columns, then a second, lower photo with the copy beside it.
+ * All fields are editable in the admin (Site Settings).
  */
 export default async function IntroFeature() {
   const s = await getSiteSettings();
   const saved = s.introTitle?.trim();
   const title = saved && saved !== OLD_TITLE ? saved : DEFAULT_TITLE;
-  const body = s.introBody || DEFAULT_BODY;
+  const savedBody = s.introBody?.trim();
+  const body = savedBody && !savedBody.startsWith(OLD_BODY_START) ? savedBody : DEFAULT_BODY;
   const img1 = s.introImage1 || DEFAULT_IMG1;
   const img2 = s.introImage2 || DEFAULT_IMG2;
+
+  const frame = "relative aspect-[3/4] overflow-hidden rounded-md";
 
   return (
     <section className="bg-cream py-12 sm:py-16 lg:py-20">
       <Container size="wide">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          {/* Left — two separate, staggered images */}
-          <div className="grid grid-cols-2 gap-5 sm:gap-6">
-            <Reveal className="relative aspect-[3/4] self-start overflow-hidden rounded-[var(--radius-xl2)] shadow-[var(--shadow-soft)]">
-              <Image
-                src={img1}
-                alt="An elegant Indian wedding by Ashraya Events"
-                fill
-                sizes="(max-width: 1024px) 45vw, 22vw"
-                className="object-cover"
-              />
-            </Reveal>
-            <Reveal
-              delayIndex={1}
-              className="relative mt-10 aspect-[3/4] overflow-hidden rounded-[var(--radius-xl2)] shadow-[var(--shadow-soft)] sm:mt-16"
-            >
-              <Image
-                src={img2}
-                alt="A destination wedding setup by Ashraya Events"
-                fill
-                sizes="(max-width: 1024px) 45vw, 22vw"
-                className="object-cover"
-              />
-            </Reveal>
-          </div>
-
-          {/* Right — heading + copy */}
-          <Reveal delayIndex={1}>
-            <h1 className="mb-5 font-serif text-[2rem] leading-[1.2] text-[#262626] text-balance">
+        <div className="grid grid-cols-2 items-start gap-4 sm:gap-6 lg:grid-cols-[1fr_1fr_1.28fr] lg:gap-x-12 lg:gap-y-16 xl:gap-x-[4.5rem] xl:gap-y-20">
+          <Reveal className="col-span-2 lg:col-start-2 lg:row-start-1">
+            <h1 className="mb-5 font-serif text-[2rem] leading-[1.2] text-[#262626] text-balance lg:mb-0 xl:text-[2.5rem]">
               {title}
             </h1>
-            <div className="rule-gold w-24" />
-            <div className="mt-7 space-y-4 lg:max-w-xl whitespace-pre-line text-lg leading-relaxed text-ink-soft">
-              {body}
+          </Reveal>
+
+          <Reveal className={`${frame} lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-4`}>
+            <Image
+              src={img1}
+              alt="An elegant Indian wedding by Ashraya Events"
+              fill
+              sizes="(max-width: 1024px) 50vw, 30vw"
+              className="object-cover"
+            />
+          </Reveal>
+
+          <Reveal delayIndex={1} className={`${frame} lg:col-start-2 lg:row-start-2`}>
+            <Image
+              src={img2}
+              alt="A destination wedding setup by Ashraya Events"
+              fill
+              sizes="(max-width: 1024px) 50vw, 30vw"
+              className="object-cover"
+            />
+          </Reveal>
+
+          <Reveal delayIndex={1} className="col-span-2 mt-4 lg:col-span-1 lg:col-start-3 lg:row-start-2 lg:mt-0">
+            <div className="space-y-5 font-serif text-lg leading-[1.75] text-[#3a3a3a] xl:text-[1.2rem] [&_a]:font-semibold [&_a]:text-[#1f2a5c] [&_a]:underline [&_strong]:font-bold">
+              <ReactMarkdown>{body}</ReactMarkdown>
             </div>
           </Reveal>
         </div>

@@ -29,7 +29,7 @@ export default function PlannerIntro() {
         </Reveal>
 
         <Reveal>
-          <p className="mx-auto mt-10 max-w-5xl text-center font-serif text-base leading-relaxed text-ink-soft">
+          <p className="mt-10 text-center font-serif text-base leading-relaxed text-ink-soft">
             From the very first conversation, our focus is on understanding your
             vision, style, traditions, and the story behind your celebration. As the{" "}
             <Link href="/contact" className="font-semibold text-maroon underline">

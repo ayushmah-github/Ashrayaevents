@@ -20,7 +20,6 @@ export default function InspirationGallery({ inspirationTabs }: { inspirationTab
     <section className="bg-cream pb-14 sm:pb-20 lg:pb-28">
       <Container size="wide">
         <SectionHeading
-          eyebrow="Give your day a new look"
           title="Inspiration for Wedding Frames"
         />
 

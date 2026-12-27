@@ -8,7 +8,7 @@ import Reveal from "@/components/ui/Reveal";
 export default async function WeddingStories() {
   const stories = (await getPortfolio()).slice(0, 4);
   return (
-    <section className="bg-cream py-14 sm:py-20 lg:py-28">
+    <section className="bg-cream pt-14 pb-10 sm:pt-20 sm:pb-12 lg:pt-28 lg:pb-16">
       <Container size="wide">
         <div className="text-center">
           <h2 className="text-3xl uppercase tracking-wide text-ink sm:text-4xl">

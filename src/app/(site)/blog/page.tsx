@@ -63,7 +63,7 @@ export default async function BlogPage() {
                 )}
                 <div className="flex flex-1 flex-col p-6">
                   <p className="text-xs text-ink-soft">{formatDate(post.publishedAt)}</p>
-                  <h2 className="mt-2 text-2xl leading-snug text-maroon">{post.title}</h2>
+                  <h2 className="mt-2 text-2xl leading-snug text-ink">{post.title}</h2>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-soft">
                     {post.excerpt}
                   </p>

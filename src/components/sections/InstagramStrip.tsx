@@ -24,7 +24,7 @@ export default async function InstagramStrip({
 
   return (
     <div>
-      <h2 className="text-center font-serif text-3xl text-ink sm:text-4xl">{title}</h2>
+      <h2 className="text-center text-3xl text-ink sm:text-4xl">{title}</h2>
       <div className="relative mt-6">
         <div className="grid grid-cols-4 gap-2 md:grid-cols-8 lg:gap-3">
           {photos.map((src, i) => (

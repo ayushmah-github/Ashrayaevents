@@ -14,7 +14,7 @@ export default function IntroBand() {
       <Container className="text-center">
         <Reveal>
           <p className="eyebrow text-gold-dark">Weddings · Celebrations · Events</p>
-          <h1 className="mx-auto mt-5 max-w-3xl text-4xl leading-tight text-maroon text-balance sm:text-5xl md:text-6xl">
+          <h1 className="mx-auto mt-5 max-w-3xl text-4xl leading-tight text-ink text-balance sm:text-5xl md:text-6xl">
             Crafting timeless celebrations with royal elegance.
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-soft">

@@ -56,7 +56,7 @@ export default async function IntroFeature() {
           {/* Right — heading + copy */}
           <Reveal delayIndex={1}>
             <p className="eyebrow text-gold-dark">Royal elegance</p>
-            <h2 className="mt-5 font-serif text-4xl leading-tight text-maroon text-balance sm:text-5xl">
+            <h2 className="mt-5 text-4xl leading-tight text-ink text-balance sm:text-5xl">
               {title}
             </h2>
             <div className="rule-gold mt-7 w-24" />

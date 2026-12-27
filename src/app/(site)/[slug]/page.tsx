@@ -89,7 +89,7 @@ export default async function DestinationPage({
         <Section tone="sand">
           <Reveal className="mx-auto max-w-2xl text-center">
             <p className="eyebrow text-gold-dark">Find us</p>
-            <h2 className="mt-4 text-3xl text-maroon sm:text-4xl text-balance">
+            <h2 className="mt-4 text-3xl text-ink sm:text-4xl text-balance">
               {page.officeName || `Ashraya Events — ${page.city}`}
             </h2>
             {page.officeAddress && (

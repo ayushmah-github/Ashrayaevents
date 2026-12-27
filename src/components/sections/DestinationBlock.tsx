@@ -47,7 +47,7 @@ export default function DestinationBlock({ block }: { block: Block }) {
       <Reveal>
         <div className="rounded-[var(--radius-xl2)] border-l-4 border-gold bg-sand/60 p-8 sm:p-10">
           {block.heading && (
-            <h2 className="text-3xl text-maroon sm:text-4xl text-balance">{block.heading}</h2>
+            <h2 className="text-3xl text-ink sm:text-4xl text-balance">{block.heading}</h2>
           )}
           <Body text={block.body} />
           <Bullets items={items} />
@@ -73,7 +73,7 @@ export default function DestinationBlock({ block }: { block: Block }) {
         </Reveal>
         <Reveal delayIndex={1} className={imageFirst ? "" : "lg:order-1"}>
           {block.heading && (
-            <h2 className="text-3xl text-maroon sm:text-4xl text-balance">{block.heading}</h2>
+            <h2 className="text-3xl text-ink sm:text-4xl text-balance">{block.heading}</h2>
           )}
           <Body text={block.body} />
           <Bullets items={items} />
@@ -86,7 +86,7 @@ export default function DestinationBlock({ block }: { block: Block }) {
   return (
     <Reveal className="mx-auto max-w-3xl">
       {block.heading && (
-        <h2 className="text-3xl text-maroon sm:text-4xl text-balance">{block.heading}</h2>
+        <h2 className="text-3xl text-ink sm:text-4xl text-balance">{block.heading}</h2>
       )}
       <Body text={block.body} />
       <Bullets items={items} />

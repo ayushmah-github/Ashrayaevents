@@ -51,7 +51,7 @@ export default async function ServicesPage() {
               </Reveal>
               <Reveal delayIndex={1} className={i % 2 === 1 ? "lg:order-1" : ""}>
                 <p className="eyebrow text-gold-dark">0{i + 1}</p>
-                <h2 className="mt-3 text-3xl text-maroon sm:text-4xl">{service.title}</h2>
+                <h2 className="mt-3 text-3xl text-ink sm:text-4xl">{service.title}</h2>
                 <p className="mt-4 text-lg leading-relaxed text-ink-soft">
                   {service.description}
                 </p>

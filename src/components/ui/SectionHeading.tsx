@@ -21,7 +21,7 @@ export default function SectionHeading({
   return (
     <Reveal
       className={cn(
-        "max-w-2xl",
+        "max-w-3xl",
         align === "center" ? "mx-auto text-center" : "text-left",
         className,
       )}
@@ -34,7 +34,7 @@ export default function SectionHeading({
       <h2
         className={cn(
           "text-4xl sm:text-5xl text-balance",
-          light ? "text-cream" : "text-maroon",
+          light ? "text-cream" : "text-ink",
         )}
       >
         {title}

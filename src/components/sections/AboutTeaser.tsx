@@ -15,7 +15,7 @@ export default async function AboutTeaser() {
     <div className="grid items-center gap-12 lg:grid-cols-2">
       <Reveal className="order-2 lg:order-1">
         <p className="eyebrow text-gold-dark">Our story</p>
-        <h2 className="mt-4 text-4xl text-maroon sm:text-5xl text-balance">{title}</h2>
+        <h2 className="mt-4 text-4xl text-ink sm:text-5xl text-balance">{title}</h2>
         <p className="mt-6 whitespace-pre-line text-lg leading-relaxed text-ink-soft">{body}</p>
         <div className="mt-8">
           <Button href="/about" variant="outline">

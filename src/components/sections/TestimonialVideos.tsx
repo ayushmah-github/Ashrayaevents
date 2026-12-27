@@ -15,10 +15,10 @@ export default async function TestimonialVideos() {
     .filter(Boolean)
     .slice(0, 2);
   return (
-    <section className="bg-cream py-14 sm:py-20 lg:py-28">
+    <section className="bg-cream pb-14 sm:pb-20 lg:pb-28">
       <Container>
         <Reveal>
-          <h2 className="font-serif text-3xl text-maroon sm:text-4xl">
+          <h2 className="text-3xl text-ink sm:text-4xl">
             Begin your wedding journey with {site.name}
           </h2>
           <div className="mt-5 max-w-3xl space-y-4 leading-relaxed text-ink-soft">
@@ -35,7 +35,7 @@ export default async function TestimonialVideos() {
           </div>
         </Reveal>
 
-        <h3 className="mt-16 text-center font-serif text-3xl text-maroon sm:text-4xl">
+        <h3 className="mt-16 text-center font-display text-3xl text-ink sm:text-4xl">
           {site.name} Testimonials
         </h3>
         <div className="mt-10 grid gap-6 md:grid-cols-2">

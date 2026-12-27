@@ -70,7 +70,7 @@ export default function BlogAssistant() {
       {draft && (
         <div className="rounded-[var(--radius-xl2)] bg-white p-6 shadow-[0_10px_40px_-28px_rgba(74, 16, 32,0.4)]">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-lg font-semibold text-maroon">Draft (Markdown)</h2>
+            <h2 className="text-lg font-semibold text-ink">Draft (Markdown)</h2>
             <button onClick={copy} className="text-sm font-semibold text-gold-dark hover:text-maroon">
               {copied ? "Copied!" : "Copy"}
             </button>

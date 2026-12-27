@@ -114,7 +114,7 @@ export default async function AboutPage() {
 
             <div className="space-y-10 border-l-2 border-maroon/15 pl-6 sm:pl-8 lg:pt-6">
               <Reveal delayIndex={1}>
-                <h1 className="text-sm font-semibold uppercase tracking-[0.2em] text-maroon">
+                <h1 className="text-sm font-semibold uppercase tracking-[0.2em] text-ink">
                   {hero.title || "About Us"}
                 </h1>
                 <p className="mt-4 max-w-md leading-relaxed text-ink-soft">
@@ -127,7 +127,7 @@ export default async function AboutPage() {
                 <>
                   <div className="h-px bg-maroon/10" />
                   <Reveal delayIndex={2}>
-                    <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-maroon">
+                    <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-ink">
                       {founderTeaserHeading}
                     </h2>
                     <p className="mt-4 max-w-md leading-relaxed text-ink-soft">{founderTeaserBody}</p>
@@ -198,7 +198,7 @@ export default async function AboutPage() {
         <Section tone="sand">
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="eyebrow text-gold-dark">{approach.subtitle || "Our approach"}</p>
-            <h2 className="mt-4 text-4xl text-maroon sm:text-5xl text-balance">
+            <h2 className="mt-4 text-4xl text-ink sm:text-5xl text-balance">
               {approach.title || "Our Approach"}
             </h2>
             <div className="mx-auto mt-6 space-y-4 whitespace-pre-line text-left text-lg leading-relaxed text-ink-soft sm:text-center">
@@ -214,7 +214,7 @@ export default async function AboutPage() {
         <Section tone="cream">
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="eyebrow text-gold-dark">{personal.subtitle || "Our philosophy"}</p>
-            <h2 className="mt-4 text-4xl text-maroon sm:text-5xl text-balance">
+            <h2 className="mt-4 text-4xl text-ink sm:text-5xl text-balance">
               {personal.title || "Personal by Design"}
             </h2>
             <div className="mx-auto mt-6 space-y-4 whitespace-pre-line text-left text-lg leading-relaxed text-ink-soft sm:text-center">
@@ -231,7 +231,7 @@ export default async function AboutPage() {
           <div className="grid items-center gap-12 lg:grid-cols-2">
             <Reveal delayIndex={1} className="order-2 lg:order-1">
               <p className="eyebrow text-gold-dark">{journey.subtitle || "Our journey"}</p>
-              <h2 className="mt-4 text-4xl text-maroon sm:text-5xl text-balance">
+              <h2 className="mt-4 text-4xl text-ink sm:text-5xl text-balance">
                 {journey.title || "A Journey Beyond Borders"}
               </h2>
               <div className="mt-6 whitespace-pre-line text-lg leading-relaxed text-ink-soft">

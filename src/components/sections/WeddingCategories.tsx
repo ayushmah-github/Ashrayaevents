@@ -14,7 +14,7 @@ export default async function WeddingCategories() {
     <section className="bg-cream py-14 sm:py-20 lg:py-28">
       <Container size="wide">
         <div className="text-center">
-          <h2 className="font-serif text-3xl uppercase tracking-wide text-ink sm:text-4xl">
+          <h2 className="text-3xl uppercase tracking-wide text-ink sm:text-4xl">
             Wedding Types &amp; Experiences We Plan
           </h2>
           <div className="mx-auto mt-4 h-px w-16 bg-ink/40" />

@@ -22,7 +22,7 @@ export default function StepSection({ step, index }: { step: HowItWorksStep; ind
         </span>
         <div>
           <p className="eyebrow text-gold-dark">Step 0{index + 1}</p>
-          <h2 className="text-3xl text-maroon sm:text-4xl">{step.title}</h2>
+          <h2 className="text-3xl text-ink sm:text-4xl">{step.title}</h2>
         </div>
       </Reveal>
 

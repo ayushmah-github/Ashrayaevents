@@ -12,7 +12,7 @@ export default function CompanyDetails() {
     <div className="grid gap-10 lg:grid-cols-2">
       <Reveal>
         <p className="eyebrow text-gold-dark">Ashraya Events</p>
-        <h2 className="mt-4 text-4xl text-maroon sm:text-5xl text-balance">
+        <h2 className="mt-4 text-4xl text-ink sm:text-5xl text-balance">
           A home for your events.
         </h2>
         <p className="mt-5 max-w-md text-lg leading-relaxed text-ink-soft">

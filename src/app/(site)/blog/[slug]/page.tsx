@@ -65,7 +65,7 @@ export default async function BlogPostPage({
             {post.category && (
               <span className="eyebrow text-gold-dark">{post.category}</span>
             )}
-            <h1 className="mt-3 text-4xl leading-tight text-maroon sm:text-5xl text-balance">
+            <h1 className="mt-3 text-4xl leading-tight text-ink sm:text-5xl text-balance">
               {post.title}
             </h1>
             <p className="mt-4 text-sm text-ink-soft">

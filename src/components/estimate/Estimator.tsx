@@ -159,7 +159,7 @@ export default function Estimator({
       >
         <div className="rounded-[var(--radius-xl2)] bg-white p-8 shadow-[var(--shadow-soft)] sm:p-10">
           <p className="eyebrow text-gold-dark">Your personalised estimate</p>
-          <h2 className="mt-3 font-serif text-3xl text-maroon sm:text-4xl">
+          <h2 className="mt-3 text-3xl text-ink sm:text-4xl">
             {result.recommendedPackage}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-ink-soft">{result.message}</p>
@@ -283,7 +283,7 @@ export default function Estimator({
             onSubmit={submit}
           >
             <p className="eyebrow text-gold-dark">Almost there</p>
-            <h2 className="mt-3 font-serif text-3xl text-maroon">Where should we send it?</h2>
+            <h2 className="mt-3 text-3xl text-ink">Where should we send it?</h2>
             <p className="mt-2 text-ink-soft">We&rsquo;ll show your estimate now and follow up personally.</p>
             <div className="mt-6 grid gap-4">
               <input name="name" required placeholder="Your name" className="rounded-xl border border-maroon/20 bg-cream/40 px-4 py-3 text-sm outline-none focus:border-gold" />
@@ -307,7 +307,7 @@ export default function Estimator({
             <p className="text-sm text-ink-soft">
               Step {stepIndex + 1} of {STEPS.length + 1}
             </p>
-            <h2 className="mt-2 font-serif text-3xl text-maroon sm:text-4xl">{step.question}</h2>
+            <h2 className="mt-2 text-3xl text-ink sm:text-4xl">{step.question}</h2>
             {step.helper && <p className="mt-2 text-ink-soft">{step.helper}</p>}
 
             {step.freeText ? (

@@ -63,7 +63,7 @@ export default async function DecorationDetailPage({
             {/* Info + booking box */}
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-gold-dark">{d.category}</p>
-              <h1 className="mt-2 font-serif text-4xl leading-tight text-maroon">{d.title}</h1>
+              <h1 className="mt-2 text-4xl leading-tight text-ink">{d.title}</h1>
               <p className="mt-2 text-ink-soft">
                 {d.city}
                 {d.area ? `, ${d.area}` : ""} {d.rating ? `· ★ ${d.rating}` : ""}
@@ -142,7 +142,7 @@ export default async function DecorationDetailPage({
           {/* FAQs */}
           {d.faqs.length > 0 && (
             <div className="mx-auto mt-16 max-w-3xl">
-              <h2 className="text-center font-serif text-3xl text-maroon">Frequently asked questions</h2>
+              <h2 className="text-center text-3xl text-ink">Frequently asked questions</h2>
               <FAQAccordion faqs={d.faqs.map((f) => ({ q: f.question, a: f.answer }))} />
             </div>
           )}
@@ -152,7 +152,7 @@ export default async function DecorationDetailPage({
       {/* Related */}
       {related.length > 0 && (
         <Section tone="sand" className="mt-16">
-          <h2 className="font-serif text-3xl text-maroon">You may also like</h2>
+          <h2 className="text-3xl text-ink">You may also like</h2>
           <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {related.map((r) => (
               <DecorationCard key={r.id} d={r} />

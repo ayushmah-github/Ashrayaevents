@@ -26,6 +26,7 @@
   --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-signature: var(--font-allura), "Brush Script MT", cursive;
+  --font-display: var(--font-playfair), Georgia, serif;
   --font-nav: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
 
   /* Motion / shape */
@@ -64,6 +65,10 @@
     font-family: var(--font-serif);
     font-weight: 500;
     letter-spacing: -0.01em;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
   }
   ::selection {
     background: var(--color-gold);

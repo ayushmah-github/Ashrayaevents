@@ -11,7 +11,7 @@ export default function BlogAssistantPage() {
   return (
     <div className="mx-auto max-w-3xl px-5 pt-32 pb-24 sm:pt-40">
       <p className="eyebrow text-gold-dark">Internal tool</p>
-      <h1 className="mt-3 text-4xl text-maroon">AI Blog Assistant</h1>
+      <h1 className="mt-3 text-4xl text-ink">AI Blog Assistant</h1>
       <p className="mt-3 text-ink-soft">
         Jot down a few notes about an event or topic (and paste photo captions if
         you like). Get a polished draft back, then copy it into the Sanity Studio

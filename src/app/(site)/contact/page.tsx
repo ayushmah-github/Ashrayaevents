@@ -29,7 +29,7 @@ export default async function ContactPage() {
         <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           {/* Details */}
           <div>
-            <h2 className="text-3xl text-maroon">Get in touch</h2>
+            <h2 className="text-3xl text-ink">Get in touch</h2>
             <p className="mt-3 leading-relaxed text-ink-soft">
               Prefer to reach us directly? We&rsquo;re just a message away.
             </p>

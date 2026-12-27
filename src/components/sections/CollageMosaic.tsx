@@ -43,18 +43,19 @@ export default async function CollageMosaic() {
 // Mosaic on a 5-column grid (from `sm` up). Photos fill it in upload order:
 //   row 1:  square · wide · square · tall
 //   row 2:  square · tall · text   · square
-//   row 3:  square · (tall) · square · wide, or two squares when there are 11
+//   row 3:  square · (tall) · square · wide
+
 const WIDE = "sm:col-span-2";
 const TALL = "sm:row-span-2";
 const SPANS: Record<number, string> = { 1: WIDE, 3: TALL, 5: TALL, 9: WIDE };
 const TEXT_AFTER = 6; // the text tile follows the 6th photo (row 2, centre)
 
 function Grid({ images }: { images: string[] }) {
-  // The mosaic needs exactly 10 or 11 photos to close without holes; any more
-  // (or fewer than 10) go into full-width rows of up to five.
-  const inMosaic = images.length < 10 ? 0 : images.length === 11 ? 11 : 10;
+  // The mosaic holds exactly 10 photos. An 11th is left out, since it would sit
+  // alone on a row of its own; 12 or more continue in full-width rows below.
+  const inMosaic = images.length < 10 ? 0 : 10;
   const mosaic = images.slice(0, inMosaic);
-  const rest = images.slice(inMosaic);
+  const rest = images.length === 11 ? [] : images.slice(inMosaic);
   const rowCount = Math.ceil(rest.length / 5);
   const rows = Array.from({ length: rowCount }, (_, r) =>
     rest.slice(
@@ -68,10 +69,7 @@ function Grid({ images }: { images: string[] }) {
       {mosaic.length > 0 && (
         <div className="grid grid-cols-2 gap-1 sm:auto-rows-[19vw] sm:grid-cols-5">
           {mosaic.map((src, i) => {
-            // 11 photos: split the last wide slot into two squares.
-            const span = mosaic.length === 11 && i === 9 ? "" : SPANS[i];
-            // Phones use two columns, so an odd last photo takes the full row.
-            const lastOdd = i === mosaic.length - 1 && mosaic.length % 2 === 1;
+            const span = SPANS[i];
             return (
               <Fragment key={i}>
                 {i === TEXT_AFTER && <TextTile />}
@@ -80,7 +78,6 @@ function Grid({ images }: { images: string[] }) {
                   wide={span === WIDE}
                   className={cn(
                     "aspect-square sm:aspect-auto",
-                    lastOdd && "col-span-2 sm:col-span-1",
                     span,
                   )}
                 />
@@ -105,7 +102,7 @@ function Grid({ images }: { images: string[] }) {
 function TextTile() {
   return (
     <div className="col-span-2 flex min-h-48 items-center justify-center bg-sand p-4 text-center sm:col-span-1 sm:min-h-0">
-      <p className="font-serif text-2xl leading-snug text-maroon sm:text-[1.8vw] sm:leading-[1.5]">
+      <p className="font-serif text-2xl font-medium leading-snug text-[#262626] sm:text-[1.8vw] sm:leading-[1.5]">
         Celebrating Love,
         <br />
         <span className="italic">The</span>

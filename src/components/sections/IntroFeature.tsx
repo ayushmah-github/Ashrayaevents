@@ -5,14 +5,12 @@ import Reveal from "@/components/ui/Reveal";
 import { getSiteSettings } from "@/lib/cms/content";
 
 const DEFAULT_TITLE =
-  "Best Wedding Planner in New Delhi, India for Luxury, Destination & Royal Indian Weddings";
+  "Best Wedding Planner in Delhi NCR, India for Luxury, Destination & Royal Indian Weddings";
 // The previous default. If it was saved in the admin as-is, use the new one.
 const OLD_TITLE =
   "Experience royal elegance with a wedding planner devoted to timeless Indian celebrations.";
 // Markdown: **bold**, *italic* and [links](/path) work here and in the admin.
-const DEFAULT_BODY = `We at **Ashraya Events** take pride in *creating wedding experiences that stay in everyone\u2019s memory for years*, shaped around the true character of each couple. By weaving your style, personality and vision into every detail, we make sure the celebration feels like you. As [wedding planners in India](/contact), we plan everything from **luxury weddings** to **destination weddings** and grand Indian celebrations.
-
-Whether you have in mind a warm, intimate ceremony with family and close friends, a lavish celebration, or a **majestic royal Indian wedding**, our team will bring it to life. We look after the details so you can **create your dream wedding** without the worry, from choosing the venue to planning the décor, entertainment, catering and hospitality.`;
+const DEFAULT_BODY = `We at **Ashraya Events** pride ourselves on *creating wedding experiences that will forever be etched in everyone\u2019s memory* through our portrayal of the true character of each couple. By incorporating your distinct style, personality, and vision into the event, we make sure your memorable experience matches who you are. We pride ourselves on being one of the [top 10 wedding planners in India](/contact), providing a range of services from **luxurious weddings** to **destination weddings** and majestic Indian weddings all around the world. Whatever you have in mind for your special day, be it a cozy and intimate wedding ceremony among family and close friends, a luxurious and extravagant wedding ceremony, or a **majestic royal Indian wedding ceremony**, our expert team will make your dreams come true. Our wedding planners will handle everything for you in detail to **create your dream wedding** without you having to worry about anything. From choosing the right venue to planning the decor, entertainment, catering, and logistics, everything is planned by us.`;
 // The previous default opened like this. If it was saved in the admin as-is,
 // use the new text.
 const OLD_BODY_START = "Ashraya Events delivers exceptional wedding experiences";

@@ -487,7 +487,7 @@ export const RESOURCES: Record<string, Resource> = {
       { name: "story_title", label: "Story heading", type: "text" },
       { name: "story_body", label: "Story text", type: "textarea" },
       { name: "stats", label: "Headline stats", type: "statlist" },
-      { name: "collage_images", label: "Home collage photos (grid — upload each tile)", type: "imagelist", help: "Add as many photos as you like, in order — the grid grows to fit them. The \"Celebrating Love\" text tile stays fixed near the top of the grid." },
+      { name: "collage_images", label: "Home collage photos (grid — upload each tile)", type: "imagelist", help: "Upload 10 photos, in order. Photo 2 and photo 10 are wide; 4 and 6 are tall. An 11th photo is not shown; 12 or more add rows below." },
       { name: "collage_image", label: "OR: single ready-made collage banner", type: "image", help: "Only used if the grid above is empty — one pre-made image spanning the whole section instead of a tiled grid." },
       { name: "about_image", label: "About page image", type: "image" },
       { name: "hero_video", label: "Hero background video URL (optional)", type: "text", help: "e.g. a public .mp4 URL. Leave blank for the photo slideshow." },

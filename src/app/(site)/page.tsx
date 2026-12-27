@@ -9,6 +9,7 @@ import PlannerIntro from "@/components/sections/PlannerIntro";
 import WeddingStories from "@/components/sections/WeddingStories";
 import InspirationGallery from "@/components/sections/InspirationGallery";
 import TestimonialVideos from "@/components/sections/TestimonialVideos";
+import DestinationGuide from "@/components/sections/DestinationGuide";
 import InstagramStrip from "@/components/sections/InstagramStrip";
 import CompanyDetails from "@/components/sections/CompanyDetails";
 import CTASection from "@/components/sections/CTASection";
@@ -50,6 +51,8 @@ export default async function HomePage() {
 
       {/* 10 — Journey + video testimonials */}
       <TestimonialVideos />
+
+      <DestinationGuide />
 
       {/* 11 — Instagram */}
       <Section tone="sand" containerSize="wide">

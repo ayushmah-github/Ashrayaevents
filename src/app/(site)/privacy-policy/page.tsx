@@ -12,7 +12,7 @@ export default function Page() {
         {
           heading: "What we receive",
           body: [
-            "The details you choose to give us in the enquiry form, the estimate tool or the chat, such as your name, email address, phone number, event type, event date, guest count and message.",
+            "The details you choose to give us in the enquiry form or the estimate tool, such as your name, email address, phone number, event type, event date, guest count and message.",
           ],
         },
         {
@@ -24,7 +24,7 @@ export default function Page() {
         {
           heading: "Services that help us run the website",
           body: [
-            "We use outside providers to host the website, deliver enquiry forms, and power the chat, estimates and enquiry summaries with AI. Information you enter may be processed by them for those purposes.",
+            "We use outside providers to host the website, deliver enquiry forms, and power estimates and enquiry summaries with AI. Information you enter may be processed by them for those purposes.",
             "Pages with embedded Google Maps or YouTube videos load content from Google, which may set cookies under its own policy.",
           ],
         },

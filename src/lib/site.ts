@@ -40,7 +40,7 @@ export const site = {
     // [PLACEHOLDER] real channel URL
     youtube: "https://www.youtube.com/@ashrayaevents",
     // Footer icons appear only for links that are filled in.
-    facebook: "",
+    facebook: "https://www.facebook.com/profile.php?id=61574859952683",
     x: "",
     linkedin: "",
     google: "",

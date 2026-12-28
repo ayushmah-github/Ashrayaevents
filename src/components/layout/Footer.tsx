@@ -10,7 +10,6 @@ const legalLinks = [
   { href: "/terms-and-conditions", label: "Terms & Conditions" },
   { href: "/refund-and-cancellation", label: "Refund & Cancellation" },
   { href: "/packages-and-pricing", label: "Packages & Pricing" },
-  { href: "/photo-credits", label: "Photo Credits" },
 ];
 
 export default async function Footer() {

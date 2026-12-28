@@ -22,7 +22,6 @@ export default function Navbar() {
   const solid =
     pathname === "/about" ||
     [
-      "/photo-credits",
       "/privacy-policy",
       "/terms-and-conditions",
       "/refund-and-cancellation",

@@ -51,7 +51,7 @@ export default async function HomePage() {
       <DestinationGuide />
 
       {/* 12 — Company details + map */}
-      <Section tone="cream">
+      <Section tone="cream" className="py-8! lg:py-10!">
         <CompanyDetails />
       </Section>
 

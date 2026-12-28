@@ -163,26 +163,6 @@ function Cards({ cards }: { cards: Card[] }) {
   );
 }
 
-/** The photo licences require naming each photographer and linking the source. */
-function PhotoCredits() {
-  return (
-    <details className="mt-10 text-center text-xs text-ink-soft">
-      <summary className="cursor-pointer">Photo credits</summary>
-      <p className="mt-2">
-        Photos from Wikimedia Commons, resized and cropped:{" "}
-        {Object.entries(credits).map(([key, c], i) => (
-          <span key={key}>
-            {i > 0 && "; "}
-            <a href={c.source} target="_blank" rel="noopener noreferrer" className="underline">
-              {c.author} ({c.license})
-            </a>
-          </span>
-        ))}
-      </p>
-    </details>
-  );
-}
-
 /** Home: destinations and venues copy, followed by two columns of FAQs. */
 export default async function DestinationGuide() {
   // A photo uploaded in the admin panel takes the place of the bundled one.
@@ -232,7 +212,6 @@ export default async function DestinationGuide() {
           </p>
         </div>
         <Cards cards={venueCards} />
-        <PhotoCredits />
 
         <h2 className={`${heading} mt-14 uppercase lg:mt-20`}>Wedding FAQs</h2>
         <p className="mt-2 text-center font-serif text-lg text-[#3a3a3a]">

@@ -13,13 +13,11 @@ export default async function Footer() {
   return (
     <footer className="site-copy border-t border-maroon/10 bg-[#eee0ce] text-ink">
       <Container className="pt-16 pb-28" size="wide">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr] lg:gap-8 xl:gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Logo className="text-maroon" showTagline={false} />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-soft">
-              {site.tagline}
-            </p>
+            {/* Same lockup as the navbar; its tagline is white there, maroon on beige. */}
+            <Logo className="text-maroon [&_.font-nav]:text-maroon! [&_.font-signature]:whitespace-nowrap" size="lg" showTagline />
             <div className="mt-6 flex gap-4">
               <SocialLink href={site.social.instagram} label="Instagram" />
               <SocialLink href={site.social.youtube} label="YouTube" />
@@ -108,9 +106,12 @@ export default async function Footer() {
           </div>
         )}
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-maroon/15 pt-8 text-xs text-ink-soft sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-maroon/15 pt-8 px-12 text-center text-xs text-ink-soft sm:flex-row sm:pl-0 sm:pr-16 min-[1440px]:pr-0">
           <p>
-            © {year} {site.name}. All rights reserved.
+            © {year} {site.name}. All rights reserved.{" "}
+            <Link href="/photo-credits" className="underline hover:text-maroon">
+              Photo credits
+            </Link>
           </p>
           <p>Crafted with care for unforgettable celebrations.</p>
         </div>

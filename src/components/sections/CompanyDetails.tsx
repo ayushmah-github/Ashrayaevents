@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Reveal from "@/components/ui/Reveal";
 import { site } from "@/lib/site";
 import { whatsappLink } from "@/lib/utils";
@@ -9,30 +10,32 @@ import Button from "@/components/ui/Button";
  */
 export default function CompanyDetails() {
   return (
-    <div className="grid gap-10 lg:grid-cols-2">
+    <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
       <Reveal>
         <p className="eyebrow text-gold-dark">Ashraya Events</p>
-        <h2 className="mt-4 text-3xl text-[#262626] sm:text-4xl text-balance">
+        <h2 className="mt-2 text-2xl text-[#262626] sm:text-3xl text-balance">
           A home for your events.
         </h2>
-        <p className="mt-5 max-w-md font-serif text-base leading-relaxed text-[#3a3a3a]">
+        <p className="mt-2 font-serif text-base leading-snug text-[#3a3a3a]">
           Reach out any time — we&rsquo;d love to hear about your celebration and
           show you how we can bring it to life.
         </p>
 
-        <ul className="mt-8 space-y-3 font-serif text-base leading-relaxed text-[#3a3a3a]">
-          {site.contact.phones.map((p) => (
-            <Row key={p.href} label="Call" value={p.display} href={p.href} />
-          ))}
-          {site.contact.emails.map((email) => (
-            <Row key={email} label="Email" value={email} href={`mailto:${email}`} />
-          ))}
-          <Row label="Studio" value={site.contact.address} href={site.contact.mapUrl} />
+        <ul className="mt-4 space-y-1.5 font-serif text-base leading-snug text-[#3a3a3a]">
+          <Row
+            label="Call"
+            items={site.contact.phones.map((p) => ({ text: p.display, href: p.href }))}
+          />
+          <Row
+            label="Email"
+            items={site.contact.emails.map((email) => ({ text: email, href: `mailto:${email}` }))}
+          />
+          <Row label="Address" items={[{ text: site.contact.address, href: site.contact.mapUrl }]} />
           {/* [PLACEHOLDER] real working hours */}
-          <Row label="Hours" value="Mon–Sat, 10am – 7pm" />
+          <Row label="Hours" items={[{ text: "Mon–Sat, 10am – 7pm" }]} />
         </ul>
 
-        <div className="mt-8 flex flex-wrap gap-4">
+        <div className="mt-4 flex flex-wrap gap-3">
           <Button href="/contact" variant="primary">Contact us</Button>
           <a
             href={whatsappLink(site.contact.whatsapp, "Hi Ashraya Events!")}
@@ -47,11 +50,10 @@ export default function CompanyDetails() {
 
       <Reveal delayIndex={1}>
         <div className="h-full overflow-hidden rounded-[var(--radius-xl2)] shadow-[var(--shadow-soft)]">
-          {/* [PLACEHOLDER] real Google Maps embed in src/lib/site.ts */}
           <iframe
             src={site.contact.mapEmbedSrc}
             title="Ashraya Events location"
-            className="h-full min-h-[22rem] w-full border-0"
+            className="h-full min-h-[12rem] w-full border-0"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
@@ -61,17 +63,32 @@ export default function CompanyDetails() {
   );
 }
 
-function Row({ label, value, href }: { label: string; value: string; href?: string }) {
+/** One labelled line; several values are separated by commas. */
+function Row({ label, items }: { label: string; items: { text: string; href?: string }[] }) {
   return (
     <li className="flex flex-col sm:flex-row sm:items-baseline sm:gap-4">
       <span className="w-20 flex-none text-xs font-semibold uppercase tracking-wider text-ink-soft">
         {label}
       </span>
-      {href ? (
-        <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="min-w-0 hover:text-gold-dark [overflow-wrap:anywhere]">{value}</a>
-      ) : (
-        <span>{value}</span>
-      )}
+      <span className="min-w-0 [overflow-wrap:anywhere]">
+        {items.map((item, i) => (
+          <Fragment key={item.text}>
+            {i > 0 && ", "}
+            {item.href ? (
+              <a
+                href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className="hover:text-gold-dark"
+              >
+                {item.text}
+              </a>
+            ) : (
+              item.text
+            )}
+          </Fragment>
+        ))}
+      </span>
     </li>
   );
 }

@@ -25,7 +25,7 @@ export const site = {
       { display: "+91 98734 06063", href: "tel:+919873406063" },
       { display: "+91 93116 04511", href: "tel:+919311604511" },
     ],
-    whatsapp: "919873406063", // digits only, country code first — for wa.me link
+    whatsapp: "919311604511", // digits only, country code first — for wa.me link
     emails: ["Ashrayaeventsbykaran@gmail.com", "Ashrayaeventsbymanish@gmail.com"],
     city: "New Delhi",
     address: "101, NH-19, CRRI, Ishwar Nagar, Okhla, New Delhi, Delhi 110020",

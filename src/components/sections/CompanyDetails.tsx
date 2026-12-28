@@ -1,8 +1,9 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import Reveal from "@/components/ui/Reveal";
 import { site } from "@/lib/site";
 import { whatsappLink } from "@/lib/utils";
 import Button from "@/components/ui/Button";
+import Logo from "@/components/layout/Logo";
 
 /**
  * Company details block — address, contact, hours + map. Sits near the foot of
@@ -10,29 +11,47 @@ import Button from "@/components/ui/Button";
  */
 export default function CompanyDetails() {
   return (
-    <div className="grid gap-6 lg:grid-cols-2 lg:gap-10">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-10">
       <Reveal>
-        <p className="eyebrow text-gold-dark">Ashraya Events</p>
-        <h2 className="mt-2 text-2xl text-[#262626] sm:text-3xl text-balance">
-          A home for your events.
-        </h2>
-        <p className="mt-2 font-serif text-base leading-snug text-[#3a3a3a]">
-          Reach out any time — we&rsquo;d love to hear about your celebration and
-          show you how we can bring it to life.
-        </p>
+        {/* Same lockup as the navbar; its tagline is white there, maroon here. */}
+        <Logo className="text-maroon [&_.font-nav]:text-maroon!" size="lg" showTagline />
 
-        <ul className="mt-4 space-y-1.5 font-serif text-base leading-snug text-[#3a3a3a]">
+        <ul className="mt-5 divide-y divide-gold/25 border-y border-gold/25 font-serif text-base font-medium leading-snug sm:text-lg text-[#262626]">
           <Row
             label="Call"
+            icon={<path d="M6.6 3.5H4.5a1 1 0 0 0-1 1.100C4.200 13 11 19.800 19.400 20.500a1 1 0 0 0 1.100-1v-2.700a1 1 0 0 0-.8-1l-3.200-.7a1 1 0 0 0-1 .4l-1 1.300a13 13 0 0 1-7.300-7.300l1.300-1a1 1 0 0 0 .4-1l-.7-3.200a1 1 0 0 0-1-.8Z" />}
             items={site.contact.phones.map((p) => ({ text: p.display, href: p.href }))}
           />
           <Row
             label="Email"
+            icon={
+              <>
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m4 7 8 6 8-6" />
+              </>
+            }
             items={site.contact.emails.map((email) => ({ text: email, href: `mailto:${email}` }))}
           />
-          <Row label="Address" items={[{ text: site.contact.address, href: site.contact.mapUrl }]} />
-          {/* [PLACEHOLDER] real working hours */}
-          <Row label="Hours" items={[{ text: "Mon–Sat, 10am – 7pm" }]} />
+          <Row
+            label="Address"
+            icon={
+              <>
+                <path d="M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21Z" />
+                <circle cx="12" cy="9.5" r="2.5" />
+              </>
+            }
+            items={[{ text: site.contact.address, href: site.contact.mapUrl }]}
+          />
+          <Row
+            label="Hours"
+            icon={
+              <>
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 7v5l3 2" />
+              </>
+            }
+            items={[{ text: "Every day, 10am – 7pm" }]}
+          />
         </ul>
 
         <div className="mt-4 flex flex-wrap gap-3">
@@ -63,13 +82,33 @@ export default function CompanyDetails() {
   );
 }
 
-/** One labelled line; several values are separated by commas. */
-function Row({ label, items }: { label: string; items: { text: string; href?: string }[] }) {
+/** One line with an icon; several values are separated by commas. */
+function Row({
+  label,
+  icon,
+  items,
+}: {
+  label: string;
+  icon: ReactNode;
+  items: { text: string; href?: string }[];
+}) {
   return (
-    <li className="flex flex-col sm:flex-row sm:items-baseline sm:gap-4">
-      <span className="w-20 flex-none text-xs font-semibold uppercase tracking-wider text-ink-soft">
-        {label}
+    <li className="flex items-center gap-3 py-2.5 sm:gap-4">
+      <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full border border-gold/50 bg-gold/10 text-maroon">
+        <svg
+          viewBox="0 0 24 24"
+          className="h-[18px] w-[18px]"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+        >
+          {icon}
+        </svg>
       </span>
+      <span className="sr-only">{label}: </span>
       <span className="min-w-0 [overflow-wrap:anywhere]">
         {items.map((item, i) => (
           <Fragment key={item.text}>
@@ -79,7 +118,7 @@ function Row({ label, items }: { label: string; items: { text: string; href?: st
                 href={item.href}
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel="noopener noreferrer"
-                className="hover:text-gold-dark"
+                className="transition-colors hover:text-maroon"
               >
                 {item.text}
               </a>

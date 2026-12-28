@@ -39,7 +39,12 @@ export const site = {
     instagramHandle: "@ashrayaevents",
     // [PLACEHOLDER] real channel URL
     youtube: "https://www.youtube.com/@ashrayaevents",
-    facebook: "#",
+    // Footer icons appear only for links that are filled in.
+    facebook: "",
+    x: "",
+    linkedin: "",
+    google: "",
+    pinterest: "",
     // [PLACEHOLDER] link to the studio's Google Business reviews page
     googleReviews: "#",
   },

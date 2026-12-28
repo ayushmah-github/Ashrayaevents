@@ -33,7 +33,7 @@ const venues: Card[] = [
   { label: "The Leela Palace, Udaipur", photo: "leela-udaipur" },
   { label: "The Leela Palace, Jaipur", photo: "leela-jaipur" },
   { label: "Raffles, Udaipur", photo: "raffles" },
-  { label: "The Savoy, Mussoorie", photo: "savoy" },
+  { label: "The Savoy, Mussoorie", photo: "savoy-hotel" },
   { label: "Grand Hyatt, Goa", photo: "hyatt-goa" },
   { label: "Suryagarh, Jaisalmer", photo: "suryagarh" },
   { label: "Taj Chandigarh, Chandigarh", photo: "taj-chandigarh" },

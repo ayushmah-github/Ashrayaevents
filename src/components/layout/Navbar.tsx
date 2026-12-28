@@ -21,7 +21,13 @@ export default function Navbar() {
   // logo and links need a solid bar behind them.
   const solid =
     pathname === "/about" ||
-    pathname === "/photo-credits" ||
+    [
+      "/photo-credits",
+      "/privacy-policy",
+      "/terms-and-conditions",
+      "/refund-and-cancellation",
+      "/packages-and-pricing",
+    ].includes(pathname) ||
     pathname.startsWith("/blog/") ||
     pathname.startsWith("/decorations/") ||
     pathname.startsWith("/tools/");

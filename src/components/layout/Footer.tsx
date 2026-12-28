@@ -4,6 +4,15 @@ import { getServices } from "@/lib/cms/content";
 import { getDestinationPages } from "@/lib/cms/destination-pages";
 import Container from "@/components/ui/Container";
 import Logo from "@/components/layout/Logo";
+import SocialIcons from "@/components/layout/SocialIcons";
+
+const legalLinks = [
+  { href: "/privacy-policy", label: "Privacy Policy" },
+  { href: "/terms-and-conditions", label: "Terms & Conditions" },
+  { href: "/refund-and-cancellation", label: "Refund & Cancellation" },
+  { href: "/packages-and-pricing", label: "Packages & Pricing" },
+  { href: "/photo-credits", label: "Photo Credits" },
+];
 
 export default async function Footer() {
   const year = new Date().getFullYear();
@@ -18,11 +27,6 @@ export default async function Footer() {
           <div className="lg:col-span-1">
             {/* Same lockup as the navbar; its tagline is white there, maroon on beige. */}
             <Logo className="text-maroon [&_.font-nav]:text-maroon! [&_.font-signature]:whitespace-nowrap" size="lg" showTagline />
-            <div className="mt-6 flex gap-4">
-              <SocialLink href={site.social.instagram} label="Instagram" />
-              <SocialLink href={site.social.youtube} label="YouTube" />
-              <SocialLink href={site.social.facebook} label="Facebook" />
-            </div>
           </div>
 
           {/* Explore */}
@@ -106,14 +110,22 @@ export default async function Footer() {
           </div>
         )}
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-maroon/15 pt-8 px-12 text-center text-xs text-ink-soft sm:flex-row sm:pl-0 sm:pr-16 min-[1440px]:pr-0">
-          <p>
-            © {year} {site.name}. All rights reserved.{" "}
-            <Link href="/photo-credits" className="underline hover:text-maroon">
-              Photo credits
-            </Link>
+        <div className="mt-14 border-t border-maroon/15 pt-8 text-center">
+          <p className="text-base text-ink">
+            © {year} Copyright by {site.name}. All Rights Reserved.
           </p>
-          <p>Crafted with care for unforgettable celebrations.</p>
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-y-3 text-sm">
+            {legalLinks.map((l) => (
+              <li key={l.href} className="border-maroon/25 px-4 sm:border-l sm:first:border-l-0">
+                <Link href={l.href} className="hover:text-maroon">
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8">
+            <SocialIcons />
+          </div>
         </div>
       </Container>
     </footer>
@@ -140,19 +152,5 @@ function CityLinks({
         ))}
       </ul>
     </div>
-  );
-}
-
-function SocialLink({ href, label }: { href: string; label: string }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={label}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-maroon/30 text-xs font-medium text-maroon transition-colors hover:border-maroon hover:bg-maroon hover:text-cream"
-    >
-      {label[0]}
-    </a>
   );
 }

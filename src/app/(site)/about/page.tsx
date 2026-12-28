@@ -3,7 +3,6 @@ import Image from "next/image";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
-import Button from "@/components/ui/Button";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import ScatteredCollage from "@/components/sections/ScatteredCollage";
 import InstagramStrip from "@/components/sections/InstagramStrip";
@@ -51,7 +50,6 @@ export default async function AboutPage() {
     approach,
     personal,
     journey,
-    cta,
     foundersSection,
     recognitionsSection,
     destinationsSection,
@@ -64,7 +62,6 @@ export default async function AboutPage() {
     getPageContent("about_approach"),
     getPageContent("about_personal"),
     getPageContent("about_journey"),
-    getPageContent("about_cta"),
     getPageContent("about_founders"),
     getPageContent("about_recognitions"),
     getPageContent("about_destinations"),
@@ -317,36 +314,6 @@ export default async function AboutPage() {
           <InstagramStrip title={instagramSection.title || "Moments, as they happen"} />
         </Section>
       )}
-
-      {/* CTA */}
-      <section className="relative overflow-hidden bg-maroon py-24 text-cream">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-16 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
-        <div className="relative mx-auto max-w-3xl px-5 text-center">
-          <p className="eyebrow text-gold-light">Ready when you are</p>
-          <h2 className="mx-auto mt-5 max-w-2xl text-4xl text-balance sm:text-5xl">
-            {cta.title || "Come celebrate with us."}
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-cream/80">
-            {cta.subtitle ||
-              "Tell us your vision and we'll bring it to life — beautifully, and without the stress."}
-          </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <InquiryDrawer
-              triggerLabel="Get an Estimate"
-              triggerClassName="inline-flex items-center gap-2 rounded-full bg-gold px-8 py-3.5 text-base font-semibold text-maroon-dark transition-transform hover:-translate-y-0.5 hover:bg-gold-dark hover:text-cream"
-            />
-            <Button
-              href="/contact"
-              variant="outline"
-              size="lg"
-              className="border-cream/50! text-cream! hover:border-cream! hover:bg-cream! hover:text-maroon!"
-            >
-              Contact Us
-            </Button>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

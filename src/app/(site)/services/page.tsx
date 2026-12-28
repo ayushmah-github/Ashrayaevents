@@ -6,7 +6,6 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import Reveal from "@/components/ui/Reveal";
 import ProcessTimeline from "@/components/sections/ProcessTimeline";
-import CTASection from "@/components/sections/CTASection";
 import { getServices } from "@/lib/cms/content";
 import { getPageBanner } from "@/lib/cms/home";
 
@@ -83,7 +82,6 @@ export default async function ServicesPage() {
         <ProcessTimeline />
       </Section>
 
-      <CTASection title="Not sure which service you need?" subtitle="Tell us about your event and we'll recommend the perfect approach." />
     </>
   );
 }

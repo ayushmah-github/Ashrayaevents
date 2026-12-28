@@ -12,7 +12,7 @@ export default async function Footer() {
   const internationalPages = cityPages.filter((p) => p.region === "International");
   return (
     <footer className="site-copy border-t border-maroon/10 bg-[#eee0ce] text-ink">
-      <Container className="py-16" size="wide">
+      <Container className="pt-16 pb-28" size="wide">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="lg:col-span-1">

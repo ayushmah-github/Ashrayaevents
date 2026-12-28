@@ -4,7 +4,6 @@ import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import PortfolioGallery from "@/components/portfolio/PortfolioGallery";
 import YouTubeFilms from "@/components/sections/YouTubeFilms";
-import CTASection from "@/components/sections/CTASection";
 import { getPortfolio } from "@/lib/cms/content";
 import { getPageBanner } from "@/lib/cms/home";
 
@@ -41,7 +40,6 @@ export default async function PortfolioPage() {
         <YouTubeFilms />
       </Section>
 
-      <CTASection title="Imagine your event here." />
     </>
   );
 }

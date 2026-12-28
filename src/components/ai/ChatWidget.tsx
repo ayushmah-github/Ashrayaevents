@@ -13,7 +13,7 @@ const GREETING: Msg = {
 };
 
 /**
- * Site-wide AI Chat Concierge — floating widget (bottom-right).
+ * Site-wide AI Chat Concierge — floating widget (bottom-left).
  * Talks to /api/chat. Degrades gracefully if the AI isn't configured.
  */
 export default function ChatWidget() {
@@ -62,7 +62,7 @@ export default function ChatWidget() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label={open ? "Close chat" : "Chat with us"}
-        className="fixed bottom-5 right-5 z-[60] flex h-14 w-14 items-center justify-center rounded-full bg-maroon text-cream shadow-[var(--shadow-soft)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:bottom-6 sm:right-6"
+        className="fixed bottom-5 left-4 z-[60] flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-maroon text-cream shadow-[var(--shadow-soft)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:bottom-6 sm:left-6"
       >
         <span className="text-xl">{open ? "✕" : "💬"}</span>
       </button>
@@ -74,7 +74,7 @@ export default function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="fixed bottom-24 right-4 z-[60] flex h-[32rem] max-h-[75vh] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl border border-maroon/10 bg-cream shadow-[var(--shadow-soft)] sm:right-6"
+            className="fixed bottom-24 left-4 z-[60] flex h-[32rem] max-h-[75vh] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden rounded-3xl border border-maroon/10 bg-cream shadow-[var(--shadow-soft)] sm:left-6"
             role="dialog"
             aria-label="Ashraya Events chat concierge"
           >

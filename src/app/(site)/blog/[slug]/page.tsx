@@ -5,7 +5,6 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import Container from "@/components/ui/Container";
-import CTASection from "@/components/sections/CTASection";
 import { getPost, getPosts } from "@/lib/cms/content";
 
 // Always read the latest post content from the database.
@@ -105,9 +104,7 @@ export default async function BlogPostPage({
         </Container>
       </article>
 
-      <div className="mt-20">
-        <CTASection title="Let's plan your celebration." />
-      </div>
+      <div className="h-20" />
     </>
   );
 }

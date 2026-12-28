@@ -12,7 +12,6 @@ import FAQAccordion from "@/components/sections/FAQAccordion";
 import GoogleReviews from "@/components/sections/GoogleReviews";
 import LatestPosts from "@/components/sections/LatestPosts";
 import InstagramStrip from "@/components/sections/InstagramStrip";
-import CTASection from "@/components/sections/CTASection";
 import { getDestinationPage } from "@/lib/cms/destination-pages";
 
 export const dynamic = "force-dynamic";
@@ -129,10 +128,6 @@ export default async function DestinationPage({
         <InstagramStrip title="Moments, as they happen" />
       </Section>
 
-      <CTASection
-        title={`Planning a wedding in ${page.city}?`}
-        subtitle="Tell us your dates and guest count — we'll come back with honest guidance and a clear proposal."
-      />
     </>
   );
 }

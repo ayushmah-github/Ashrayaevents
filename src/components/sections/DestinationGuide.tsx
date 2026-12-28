@@ -3,12 +3,14 @@ import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { site } from "@/lib/site";
 import credits from "@/lib/photo-credits.json";
+import { getPageContent } from "@/lib/cms/about";
+import { uploadableVenues, venuePhotoKey } from "@/lib/venue-photos";
 
 const link = "font-semibold text-maroon underline underline-offset-2 hover:text-maroon-dark";
 const heading = "text-center text-3xl text-[#262626] sm:text-4xl";
 const copy = "mt-6 space-y-4 text-center font-serif text-base leading-relaxed text-[#3a3a3a]";
 
-type Card = { label: string; photo?: keyof typeof credits; href?: string };
+type Card = { label: string; photo?: keyof typeof credits; upload?: string; href?: string };
 
 const destinations: Card[] = [
   { label: "Jaipur", photo: "jaipur" },
@@ -28,13 +30,13 @@ const venues: Card[] = [
   { label: "The Taj Mahal Palace, Mumbai", photo: "taj-mumbai" },
   { label: "Samode Palace, Jaipur", photo: "samode" },
   { label: "Kumarakom Lake Resort, Kerala", photo: "kumarakom" },
-  { label: "Fairmont, Jaipur" },
+  { label: "Fairmont, Jaipur", photo: "fairmont" },
   { label: "Amanbagh, Alwar (Near Jaipur)" },
-  { label: "The Leela Palace, Udaipur" },
+  { label: "The Leela Palace, Udaipur", photo: "leela-udaipur" },
   { label: "The Leela Palace, Jaipur" },
   { label: "Raffles, Udaipur" },
-  { label: "The Savoy, Mussoorie" },
-  { label: "Grand Hyatt, Goa" },
+  { label: "The Savoy, Mussoorie", photo: "savoy" },
+  { label: "Grand Hyatt, Goa", photo: "hyatt-goa" },
   { label: "Suryagarh, Jaisalmer" },
   { label: "Taj Chandigarh, Chandigarh" },
 ];
@@ -126,11 +128,12 @@ function Cards({ cards }: { cards: Card[] }) {
   return (
     <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
       {cards.map((c) => {
+        const src = c.upload || (c.photo && `/venues/${c.photo}.jpg`);
         const inner = (
           <>
-            {c.photo && (
+            {src && (
               <Image
-                src={`/venues/${c.photo}.jpg`}
+                src={src}
                 alt={c.label}
                 fill
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -181,7 +184,16 @@ function PhotoCredits() {
 }
 
 /** Home: destinations and venues copy, followed by two columns of FAQs. */
-export default function DestinationGuide() {
+export default async function DestinationGuide() {
+  // A photo uploaded in the admin panel takes the place of the bundled one.
+  const uploads = new Map(
+    await Promise.all(
+      uploadableVenues.map(
+        async (v) => [v.label, (await getPageContent(venuePhotoKey(v.key))).mediaUrl] as const,
+      ),
+    ),
+  );
+  const venueCards = venues.map((v) => ({ ...v, upload: uploads.get(v.label) }));
   const half = Math.ceil(faqs.length / 2);
   return (
     <section className="bg-sand py-14 sm:py-20 lg:py-28">
@@ -219,7 +231,7 @@ export default function DestinationGuide() {
             including for couples living abroad who are celebrating in India.
           </p>
         </div>
-        <Cards cards={venues} />
+        <Cards cards={venueCards} />
         <PhotoCredits />
 
         <h2 className={`${heading} mt-14 uppercase lg:mt-20`}>Wedding FAQs</h2>

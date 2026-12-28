@@ -120,15 +120,6 @@ export default function AboutEditorPage() {
         <p className="-mt-2 text-sm text-ink-soft">
           The photos themselves come from <strong>Site Settings → Instagram posts</strong>.
         </p>
-
-        <AboutSectionEditor
-          sectionKey="about_cta"
-          title="Call-to-Action Banner"
-          fields={[
-            { name: "title", label: "Heading" },
-            { name: "subtitle", label: "Supporting text", type: "textarea" },
-          ]}
-        />
       </div>
     </AdminShell>
   );

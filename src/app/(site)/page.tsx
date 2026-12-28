@@ -12,7 +12,6 @@ import TestimonialVideos from "@/components/sections/TestimonialVideos";
 import DestinationGuide from "@/components/sections/DestinationGuide";
 import InstagramStrip from "@/components/sections/InstagramStrip";
 import CompanyDetails from "@/components/sections/CompanyDetails";
-import CTASection from "@/components/sections/CTASection";
 import { getSiteSettings } from "@/lib/cms/content";
 import { getInspiration } from "@/lib/cms/home";
 
@@ -64,7 +63,6 @@ export default async function HomePage() {
         <InstagramStrip />
       </Section>
 
-      <CTASection />
     </>
   );
 }

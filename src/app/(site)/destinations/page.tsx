@@ -6,7 +6,6 @@ import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Reveal from "@/components/ui/Reveal";
 import Breadcrumb from "@/components/shared/Breadcrumb";
-import CTASection from "@/components/sections/CTASection";
 import { getPageBanner } from "@/lib/cms/home";
 import { getDestinationPages, type DestinationPage } from "@/lib/cms/destination-pages";
 
@@ -79,10 +78,6 @@ export default async function DestinationsPage() {
         </>
       )}
 
-      <CTASection
-        title="Don't see your destination?"
-        subtitle="We plan weddings well beyond the cities listed here — tell us where you're headed."
-      />
     </>
   );
 }

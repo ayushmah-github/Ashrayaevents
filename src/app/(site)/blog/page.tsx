@@ -4,7 +4,6 @@ import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
-import CTASection from "@/components/sections/CTASection";
 import { getPosts } from "@/lib/cms/content";
 import { getPageBanner } from "@/lib/cms/home";
 
@@ -80,7 +79,6 @@ export default async function BlogPage() {
         </div>
       </Section>
 
-      <CTASection title="Planning your own celebration?" />
     </>
   );
 }

@@ -3,7 +3,6 @@ import PageHeader from "@/components/layout/PageHeader";
 import Section from "@/components/ui/Section";
 import Reveal from "@/components/ui/Reveal";
 import Stars from "@/components/shared/Stars";
-import CTASection from "@/components/sections/CTASection";
 import { getTestimonials } from "@/lib/cms/content";
 import { getPageBanner } from "@/lib/cms/home";
 
@@ -51,7 +50,6 @@ export default async function TestimonialsPage() {
         </div>
       </Section>
 
-      <CTASection title="We'd love to plan yours next." />
     </>
   );
 }

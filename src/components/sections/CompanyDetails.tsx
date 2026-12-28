@@ -13,8 +13,8 @@ export default function CompanyDetails() {
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-10">
       <Reveal>
-        {/* Same lockup as the navbar; its tagline is white there, maroon here. */}
-        <Logo className="text-maroon [&_.font-nav]:text-maroon!" size="lg" showTagline />
+        {/* Same lockup as the navbar, in black on this light background. */}
+        <Logo className="text-black [&_.font-nav]:text-black!" size="lg" showTagline />
 
         <ul className="mt-5 divide-y divide-gold/25 border-y border-gold/25 font-serif text-[13px] font-medium leading-snug text-[#262626]">
           <Row

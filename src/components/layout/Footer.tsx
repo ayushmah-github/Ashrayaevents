@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { navLinks, site } from "@/lib/site";
 import { getServices } from "@/lib/cms/content";
-import { getDestinationPages } from "@/lib/cms/destination-pages";
 import Container from "@/components/ui/Container";
 import Logo from "@/components/layout/Logo";
 import SocialIcons from "@/components/layout/SocialIcons";
@@ -16,9 +15,7 @@ const legalLinks = [
 
 export default async function Footer() {
   const year = new Date().getFullYear();
-  const [services, cityPages] = await Promise.all([getServices(), getDestinationPages()]);
-  const domesticPages = cityPages.filter((p) => p.region !== "International");
-  const internationalPages = cityPages.filter((p) => p.region === "International");
+  const services = await getServices();
   return (
     <footer className="site-copy border-t border-maroon/10 bg-[#eee0ce] text-ink">
       <Container className="pt-16 pb-28" size="wide">
@@ -98,18 +95,6 @@ export default async function Footer() {
           </div>
         </div>
 
-        {/* City / destination landing pages */}
-        {(domesticPages.length > 0 || internationalPages.length > 0) && (
-          <div className="mt-12 grid gap-10 border-t border-maroon/15 pt-10 sm:grid-cols-2">
-            {domesticPages.length > 0 && (
-              <CityLinks title="Wedding planning in India" pages={domesticPages} />
-            )}
-            {internationalPages.length > 0 && (
-              <CityLinks title="International weddings" pages={internationalPages} />
-            )}
-          </div>
-        )}
-
         <div className="mt-14 border-t border-maroon/15 pt-8 text-center">
           <p className="text-base text-ink">
             © {year} Copyright by {site.name}. All Rights Reserved.
@@ -129,28 +114,5 @@ export default async function Footer() {
         </div>
       </Container>
     </footer>
-  );
-}
-
-function CityLinks({
-  title,
-  pages,
-}: {
-  title: string;
-  pages: { slug: string; city: string }[];
-}) {
-  return (
-    <div>
-      <h3 className="text-sm font-semibold uppercase tracking-widest text-maroon">{title}</h3>
-      <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2.5 text-sm">
-        {pages.map((p) => (
-          <li key={p.slug}>
-            <Link href={`/${p.slug}`} className="transition-colors hover:text-maroon">
-              {p.city}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

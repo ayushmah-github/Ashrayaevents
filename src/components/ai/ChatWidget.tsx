@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 
 type Msg = { role: "user" | "assistant"; content: string };
@@ -17,6 +18,7 @@ const GREETING: Msg = {
  * Talks to /api/chat. Degrades gracefully if the AI isn't configured.
  */
 export default function ChatWidget() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
   const [input, setInput] = useState("");
@@ -55,6 +57,9 @@ export default function ChatWidget() {
       setLoading(false);
     }
   }
+
+  // The home page stays free of the chat button.
+  if (pathname === "/") return null;
 
   return (
     <>

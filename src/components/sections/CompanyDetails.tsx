@@ -16,7 +16,7 @@ export default function CompanyDetails() {
         {/* Same lockup as the navbar; its tagline is white there, maroon here. */}
         <Logo className="text-maroon [&_.font-nav]:text-maroon!" size="lg" showTagline />
 
-        <ul className="mt-5 divide-y divide-gold/25 border-y border-gold/25 font-serif text-base font-medium leading-snug sm:text-lg text-[#262626]">
+        <ul className="mt-5 divide-y divide-gold/25 border-y border-gold/25 font-serif text-[13px] font-medium leading-snug text-[#262626]">
           <Row
             label="Call"
             icon={<path d="M6.6 3.5H4.5a1 1 0 0 0-1 1.100C4.200 13 11 19.800 19.400 20.500a1 1 0 0 0 1.100-1v-2.700a1 1 0 0 0-.8-1l-3.200-.7a1 1 0 0 0-1 .4l-1 1.300a13 13 0 0 1-7.300-7.300l1.300-1a1 1 0 0 0 .4-1l-.7-3.200a1 1 0 0 0-1-.8Z" />}

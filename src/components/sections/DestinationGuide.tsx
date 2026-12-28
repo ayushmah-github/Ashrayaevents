@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Container from "@/components/ui/Container";
 import { site } from "@/lib/site";
-import credits from "@/lib/photo-credits.json";
 import { getPageContent } from "@/lib/cms/about";
 import { uploadableVenues, venuePhotoKey } from "@/lib/venue-photos";
 
@@ -10,7 +9,7 @@ const link = "font-semibold text-maroon underline underline-offset-2 hover:text-
 const heading = "text-center text-3xl text-[#262626] sm:text-4xl";
 const copy = "mt-6 space-y-4 text-center font-serif text-base leading-relaxed text-[#3a3a3a]";
 
-type Card = { label: string; photo?: keyof typeof credits; upload?: string; href?: string };
+type Card = { label: string; photo?: string; upload?: string; href?: string };
 
 const destinations: Card[] = [
   { label: "Jaipur", photo: "jaipur" },
@@ -19,9 +18,8 @@ const destinations: Card[] = [
   { label: "Jodhpur", photo: "jodhpur" },
   { label: "Mussoorie", photo: "mussoorie" },
   { label: "Jaisalmer", photo: "jaisalmer" },
-].map((c) => ({ ...c, label: `Wedding Planner in ${c.label}`, photo: c.photo as Card["photo"], href: "/contact" }));
+].map((c) => ({ ...c, label: `Wedding Planner in ${c.label}`, href: "/contact" }));
 
-/** A venue without a photo gets a plain card: better than showing another building. */
 const venues: Card[] = [
   { label: "Rambagh Palace, Jaipur", photo: "rambagh" },
   { label: "The Oberoi Udaivilas, Udaipur", photo: "udaivilas" },
@@ -31,14 +29,14 @@ const venues: Card[] = [
   { label: "Samode Palace, Jaipur", photo: "samode" },
   { label: "Kumarakom Lake Resort, Kerala", photo: "kumarakom" },
   { label: "Fairmont, Jaipur", photo: "fairmont" },
-  { label: "Amanbagh, Alwar (Near Jaipur)" },
+  { label: "Amanbagh, Alwar (Near Jaipur)", photo: "amanbagh" },
   { label: "The Leela Palace, Udaipur", photo: "leela-udaipur" },
-  { label: "The Leela Palace, Jaipur" },
-  { label: "Raffles, Udaipur" },
+  { label: "The Leela Palace, Jaipur", photo: "leela-jaipur" },
+  { label: "Raffles, Udaipur", photo: "raffles" },
   { label: "The Savoy, Mussoorie", photo: "savoy" },
   { label: "Grand Hyatt, Goa", photo: "hyatt-goa" },
-  { label: "Suryagarh, Jaisalmer" },
-  { label: "Taj Chandigarh, Chandigarh" },
+  { label: "Suryagarh, Jaisalmer", photo: "suryagarh" },
+  { label: "Taj Chandigarh, Chandigarh", photo: "taj-chandigarh" },
 ];
 
 const faqs: { q: string; a: string }[] = [

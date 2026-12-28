@@ -18,10 +18,10 @@ export default async function TestimonialVideos() {
     <section className="bg-cream pb-14 sm:pb-20 lg:pb-28">
       <Container>
         <Reveal>
-          <h2 className="text-3xl text-ink sm:text-4xl">
+          <h2 className="text-center text-3xl text-ink sm:text-4xl">
             Begin your wedding journey with {site.name}
           </h2>
-          <div className="mt-5 max-w-3xl space-y-4 leading-relaxed text-ink-soft">
+          <div className="mx-auto mt-5 max-w-3xl space-y-4 text-center leading-relaxed text-ink-soft">
             <p>
               {site.name} makes sure you never feel overwhelmed while planning your
               wedding — we handle every decision so each little detail is taken

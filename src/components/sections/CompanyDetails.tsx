@@ -36,7 +36,7 @@ export default function CompanyDetails() {
           <Row
             label="Hours"
             icon="clock"
-            items={[{ text: "Every day, 10am – 7pm" }]}
+            items={[{ text: site.contact.hours }]}
           />
         </ul>
 

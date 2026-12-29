@@ -27,6 +27,7 @@ export const site = {
     ],
     whatsapp: "919311604511", // digits only, country code first — for wa.me link
     emails: ["Ashrayaeventsbykaran@gmail.com", "Ashrayaeventsbymanish@gmail.com"],
+    hours: "Every day, 10am – 7pm",
     city: "New Delhi",
     address: "101, NH-19, CRRI, Ishwar Nagar, Okhla, New Delhi, Delhi 110020",
     // The studio's Google Maps listing, used for the address link and the map

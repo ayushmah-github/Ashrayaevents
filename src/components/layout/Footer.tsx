@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { navLinks, site } from "@/lib/site";
 import { getServices } from "@/lib/cms/content";
@@ -67,19 +68,20 @@ export default async function Footer() {
               Get in touch
             </h3>
             <ul className="mt-5 space-y-3 text-[13px] xl:text-sm">
-              {site.contact.phones.map((p) => (
-                <ContactLine key={p.href} icon="phone" href={p.href}>
-                  {p.display}
-                </ContactLine>
-              ))}
-              {site.contact.emails.map((email) => (
-                <ContactLine key={email} icon="mail" href={`mailto:${email}`}>
-                  {email}
-                </ContactLine>
-              ))}
-              <ContactLine icon="pin" href={site.contact.mapUrl}>
-                {site.contact.address}
-              </ContactLine>
+              {/* Same layout as the home contact block: values joined by commas. */}
+              <ContactLine
+                icon="phone"
+                items={site.contact.phones.map((p) => ({ text: p.display, href: p.href }))}
+              />
+              <ContactLine
+                icon="mail"
+                items={site.contact.emails.map((email) => ({ text: email, href: `mailto:${email}` }))}
+              />
+              <ContactLine
+                icon="pin"
+                items={[{ text: site.contact.address, href: site.contact.mapUrl }]}
+              />
+              <ContactLine icon="clock" items={[{ text: site.contact.hours }]} />
             </ul>
           </div>
         </div>
@@ -108,24 +110,33 @@ export default async function Footer() {
 
 function ContactLine({
   icon,
-  href,
-  children,
+  items,
 }: {
   icon: ContactIconName;
-  href: string;
-  children: React.ReactNode;
+  items: { text: string; href?: string }[];
 }) {
   return (
-    <li>
-      <a
-        href={href}
-        target={href.startsWith("http") ? "_blank" : undefined}
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 hover:text-maroon xl:gap-3"
-      >
-        <ContactIcon name={icon} className="h-7 w-7 xl:h-8 xl:w-8" />
-        <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
-      </a>
+    <li className="flex items-center gap-2 xl:gap-3">
+      <ContactIcon name={icon} className="h-7 w-7 xl:h-8 xl:w-8" />
+      <span className="min-w-0 [overflow-wrap:anywhere]">
+        {items.map((item, i) => (
+          <Fragment key={item.text}>
+            {i > 0 && ", "}
+            {item.href ? (
+              <a
+                href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className="hover:text-maroon"
+              >
+                {item.text}
+              </a>
+            ) : (
+              item.text
+            )}
+          </Fragment>
+        ))}
+      </span>
     </li>
   );
 }

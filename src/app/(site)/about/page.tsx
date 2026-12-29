@@ -8,23 +8,21 @@ import ScatteredCollage from "@/components/sections/ScatteredCollage";
 import InstagramStrip from "@/components/sections/InstagramStrip";
 import InquiryDrawer from "@/components/shared/InquiryDrawer";
 import { collageImages as fallbackGallery } from "@/lib/content";
-import { getPageContent, getRecognitions, getDestinations } from "@/lib/cms/about";
+import { getPageContent, getRecognitions, getDestinations, getFounders } from "@/lib/cms/about";
 
 const DEFAULT_DESCRIPTION =
   "Meet Ashraya Events — a wedding & event planning studio crafting warm, elegant, unforgettable celebrations.";
-const DEFAULT_INTRO =
-  "We like being upfront about how we work — so before anything else, you can see how we think, how we plan, and decide for yourself if we're the right fit for your celebration.";
+const DEFAULT_FOUNDER_IMAGE =
+  "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=70&auto=format&fit=crop";
 const DEFAULT_JOURNEY_IMAGE =
   "https://images.unsplash.com/photo-1519741497674-611481863552?w=1000&q=70&auto=format&fit=crop";
 
-const STORY = [
-  "Growing up in a Punjabi family, there was never a shortage of reasons to celebrate. A cousin coming over for a sleepover, someone’s birthday, an anniversary, or simply the family getting together — every little occasion was reason enough to make a day of it.",
-  "And those celebrations were never really about the occasion; they were about the people, the laughter, the warmth and the memories we made along the way.",
-  "Through Ashraya, we bring people together, create reasons to celebrate and strive to recreate that feeling of happiness, warmth and belonging that has always been at the heart of our family celebrations.",
-  "We always felt that corporate and social events could be so much more than just grandeur, theatrics and impressing an audience. We wanted to move away from events that were simply about putting up a show and create experiences that felt personal, meaningful and brought people closer. Celebrations where people don’t just attend, but genuinely connect, participate and take home memories.",
-  "Today, a big part of what we do is understanding the psychology of spaces: how a setting, its atmosphere, its design and the smallest details can influence how people feel, interact and connect. We believe great celebrations aren’t just seen; they’re felt.",
-  "And that’s what we strive to create at Ashraya. Thoughtfully imagined experiences, understated elegance and celebrations that bring people together, with a feeling that stays long after the occasion is over.",
-];
+// The team's story, condensed to sit beside the photo collage.
+const DEFAULT_INTRO = `Growing up in a Punjabi family, there was never a shortage of reasons to celebrate — a cousin’s sleepover, a birthday, an anniversary, or simply the family getting together. Those celebrations were never really about the occasion; they were about the people, the laughter and the memories.
+
+Through Ashraya, we recreate that warmth and belonging. We wanted corporate and social events to be more than grandeur and putting up a show — experiences that feel personal, where people don’t just attend, but genuinely connect.
+
+We study the psychology of spaces — how setting, design and the smallest details shape the way people feel — because great celebrations aren’t just seen; they’re felt.`;
 
 const CTA_LINK_CLASS =
   "mt-5 inline-block border-b-2 border-maroon pb-1 text-xs font-semibold uppercase tracking-widest text-maroon transition-colors hover:border-gold-dark hover:text-gold-dark";
@@ -45,25 +43,35 @@ export default async function AboutPage() {
     approach,
     personal,
     journey,
+    foundersSection,
     recognitionsSection,
     destinationsSection,
     instagramSection,
     recognitions,
     destinations,
+    founders,
   ] = await Promise.all([
     getPageContent("about_hero"),
     getPageContent("about_approach"),
     getPageContent("about_personal"),
     getPageContent("about_journey"),
+    getPageContent("about_founders"),
     getPageContent("about_recognitions"),
     getPageContent("about_destinations"),
     getPageContent("about_instagram"),
     getRecognitions(),
     getDestinations(),
+    getFounders(),
   ]);
 
   const domestic = destinations.filter((d) => d.region === "Domestic");
   const international = destinations.filter((d) => d.region === "International");
+
+  // An intro saved in the admin wins, unless it is still the old stock line.
+  const intro =
+    hero.subtitle && !hero.subtitle.startsWith("We like being upfront")
+      ? hero.subtitle
+      : DEFAULT_INTRO;
 
   const galleryImages = hero.galleryImages?.length
     ? hero.galleryImages
@@ -91,9 +99,10 @@ export default async function AboutPage() {
                 <h1 className="text-sm font-semibold uppercase tracking-[0.2em] text-ink">
                   {hero.title || "About Us"}
                 </h1>
-                <p className="mt-4 max-w-md leading-relaxed text-ink-soft">
-                  {hero.subtitle || DEFAULT_INTRO}
+                <p className="mt-4 whitespace-pre-line leading-relaxed text-ink-soft">
+                  {intro}
                 </p>
+                <p className="mt-4 text-xl text-maroon">Ashraya Events — Where Love Feels Safe.</p>
                 <InquiryDrawer triggerLabel="Inquire Now" triggerClassName={CTA_LINK_CLASS} />
               </Reveal>
 
@@ -102,15 +111,55 @@ export default async function AboutPage() {
         </Section>
       )}
 
-      {/* Our story */}
-      <Section tone="cream" className="pt-0!">
-        <Reveal className="mx-auto max-w-3xl space-y-5 text-center text-lg leading-relaxed text-ink-soft">
-          {STORY.map((p) => (
-            <p key={p}>{p}</p>
-          ))}
-          <p className="pt-3 text-2xl text-maroon">Ashraya Events — Where Love Feels Safe.</p>
-        </Reveal>
-      </Section>
+      {/* Founder Spotlight — full bio for each founder (Ashraya has two). Alternates the photo
+          side per founder, same pattern as Our Journey below. */}
+      {founders.length > 0 && (
+        <Section id="founder-story" tone="cream" className="scroll-mt-28">
+          <SectionHeading
+            eyebrow={
+              foundersSection.subtitle ||
+              (founders.length > 1 ? "Meet the team" : "Meet the founder")
+            }
+            title={
+              foundersSection.title ||
+              (founders.length > 1 ? "The People Behind Ashraya" : founders[0].name)
+            }
+            intro={foundersSection.bodyMarkdown}
+          />
+
+          <div className="mt-16 space-y-20">
+            {founders.map((f, i) => (
+              <div key={`${f.name}-${i}`} className="grid items-center gap-12 lg:grid-cols-2">
+                <Reveal className={i % 2 === 1 ? "lg:order-2" : ""}>
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-xl2)] shadow-[var(--shadow-soft)]">
+                    <Image
+                      src={f.image || DEFAULT_FOUNDER_IMAGE}
+                      alt={f.name}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </Reveal>
+                <Reveal delayIndex={1} className={i % 2 === 1 ? "lg:order-1" : ""}>
+                  {founders.length > 1 && (
+                    <h3 className="text-3xl text-maroon sm:text-4xl text-balance">{f.name}</h3>
+                  )}
+                  {f.role && (
+                    <p className="mt-2 text-sm font-semibold uppercase tracking-wider text-gold-dark">
+                      {f.role}
+                    </p>
+                  )}
+                  <div className="mt-6 whitespace-pre-line text-lg leading-relaxed text-ink-soft">
+                    {f.bio ||
+                      "[PLACEHOLDER] The founder's story — what led them to start Ashraya Events, their planning philosophy, and what they bring to every celebration."}
+                  </div>
+                </Reveal>
+              </div>
+            ))}
+          </div>
+        </Section>
+      )}
 
       {/* Our Approach */}
       {approach.isPublished && (

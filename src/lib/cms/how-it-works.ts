@@ -19,8 +19,9 @@ import {
 const TEAM_PHOTOS: Record<string, [stock: string, file: string]> = {
   "We Review Your Enquiry": ["photo-1519741497674-611481863552", "introductory-call"],
   "Discovery Consultation": ["photo-1511578314322-379afb476865", "discovery-consultation"],
+  "Personalized Proposal": ["photo-1522673607200-164d1b6ce486", "personalized-proposal"],
   "Confirmation & Onboarding": ["photo-1533928298208-27ff66555d8d", "confirmation-onboarding"],
-  "Vision & Design": ["photo-1478146896981-b80fe463b330", "setup-team"],
+  "Vision & Design": ["photo-1478146896981-b80fe463b330", "vision-design"],
   "Planning & Coordination": ["photo-1606216794074-735e91aa2c92", "setup-team"],
   "Seamless Execution": ["photo-1583939003579-730e3918a45a", "wedding-day"],
   "Post-Wedding Wrap-up": ["photo-1520854221256-17451cc331bf", "post-wedding"],

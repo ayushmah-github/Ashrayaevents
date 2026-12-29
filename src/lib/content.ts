@@ -284,8 +284,7 @@ export const howItWorksSteps: HowItWorksStep[] = [
       {
         heading: "Personalized Proposal",
         body: "Based on our detailed discussion, we create a customized proposal tailored to your wedding requirements, preferences, and vision. From venue recommendations and planning strategy to estimated investment and curated service options, we suggest every element thoughtfully to match your expectations and create a seamless celebration experience.",
-        image:
-          "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=1000&q=70&auto=format&fit=crop",
+        image: "/how-it-works/personalized-proposal.jpg",
       },
       {
         heading: "Confirmation & Onboarding",
@@ -304,8 +303,7 @@ export const howItWorksSteps: HowItWorksStep[] = [
       {
         heading: "Vision & Design",
         body: "Together, we bring your wedding vision to life by finalizing the theme, design concepts, décor elements, guest experience, entertainment, hospitality, and every creative detail. Our team thoughtfully curates each aspect to reflect your personality, preferences, and the overall essence of your celebration.",
-        image:
-          "/how-it-works/setup-team.jpg",
+        image: "/how-it-works/vision-design.jpg",
       },
       {
         heading: "Planning & Coordination",

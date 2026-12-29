@@ -11,14 +11,21 @@ export default function PageHeader({
   title,
   intro,
   image,
+  titleOnly,
 }: {
   eyebrow?: string;
   title: string;
   intro?: string;
   image?: string;
+  /** Drop the gold rule under the title, keeping the banner's full height. */
+  titleOnly?: boolean;
 }) {
   return (
-    <header className="relative overflow-hidden pt-28 pb-14 text-cream sm:pt-40 sm:pb-24">
+    <header
+      className={`relative overflow-hidden pt-28 pb-14 text-cream sm:pt-40 sm:pb-24 ${
+        titleOnly ? "flex min-h-72 items-center sm:min-h-[430px]" : ""
+      }`}
+    >
       {image ? (
         <>
           <Image src={image} alt="" fill priority sizes="100vw" className="object-cover" />
@@ -34,7 +41,7 @@ export default function PageHeader({
         {eyebrow && <p className="eyebrow text-gold-light">{eyebrow}</p>}
         <h1 className="mt-4 text-3xl text-balance sm:text-5xl lg:text-6xl">{title}</h1>
         {intro && <p className="mx-auto mt-5 max-w-2xl text-lg text-cream/85">{intro}</p>}
-        <div className="rule-gold mx-auto mt-8 w-24" />
+        {!titleOnly && <div className="rule-gold mx-auto mt-8 w-24" />}
       </Container>
     </header>
   );

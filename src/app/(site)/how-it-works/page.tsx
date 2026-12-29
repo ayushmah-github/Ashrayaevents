@@ -44,9 +44,8 @@ export default async function HowItWorksPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Our process"
+        titleOnly
         title={hero.title || banner?.title || "How it works"}
-        intro={hero.subtitle || banner?.subtitle}
         image={hero.mediaUrl || banner?.image}
       />
 

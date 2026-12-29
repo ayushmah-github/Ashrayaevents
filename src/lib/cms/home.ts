@@ -109,18 +109,17 @@ export const getProcessSteps = cache(async (): Promise<ProcessStep[]> => {
   }));
 });
 
-/** Inspiration frames grouped into tabs (Haldi/Mehndi/…). */
+/** Inspiration frames grouped into the five ceremony tabs, which always show
+ *  even before anything is uploaded to them. */
 export const getInspiration = cache(async (): Promise<InspirationTab[]> => {
   const data = await rows("inspiration_frames");
   if (!data || !data.length) return fbInspiration;
-  const order = ["Haldi", "Mehndi", "Festivities", "Wedding", "Reception"];
   const byTab = new Map<string, { title: string; image: string }[]>();
   for (const r of data) {
-    const tab = r.tab || "Wedding";
+    // "Festivities" was renamed to "Sangeet"; older entries keep working.
+    const tab = r.tab === "Festivities" ? "Sangeet" : r.tab || "Wedding";
     if (!byTab.has(tab)) byTab.set(tab, []);
     byTab.get(tab)!.push({ title: r.title, image: r.image ?? "" });
   }
-  const rank = (t: string) => (order.indexOf(t) === -1 ? 999 : order.indexOf(t));
-  const tabs = [...byTab.keys()].sort((a, b) => rank(a) - rank(b));
-  return tabs.map((label) => ({ label, frames: byTab.get(label)! }));
+  return fbInspiration.map(({ label }) => ({ label, frames: byTab.get(label) ?? [] }));
 });

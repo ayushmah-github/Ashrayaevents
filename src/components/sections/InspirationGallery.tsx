@@ -40,6 +40,12 @@ export default function InspirationGallery({ inspirationTabs }: { inspirationTab
           ))}
         </div>
 
+        {frames.length === 0 && (
+          <p className="mt-10 text-center font-serif text-lg text-ink-soft">
+            {inspirationTabs[active]?.label} photos are coming soon.
+          </p>
+        )}
+
         {/* Frames */}
         <AnimatePresence mode="wait">
           <motion.div

@@ -491,7 +491,7 @@ export const inspirationTabs: InspirationTab[] = [
     ],
   },
   {
-    label: "Festivities",
+    label: "Sangeet",
     frames: [
       { title: "Grand Stage Design", image: "https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=800&q=70&auto=format&fit=crop" },
       { title: "Lighting & Ambiance", image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=70&auto=format&fit=crop" },

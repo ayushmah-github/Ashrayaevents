@@ -66,7 +66,7 @@ export const RESOURCES: Record<string, Resource> = {
     imageField: "image",
     fields: [
       { name: "title", label: "Title", type: "text" },
-      { name: "slug", label: "Slug (URL id)", type: "slug", help: "lowercase, e.g. weddings" },
+      { name: "slug", label: "Slug (URL id)", type: "slug", help: "Optional: filled in from the title if left blank." },
       { name: "short", label: "Short summary", type: "text" },
       { name: "description", label: "Description", type: "textarea" },
       { name: "image", label: "Image", type: "image" },
@@ -223,7 +223,7 @@ export const RESOURCES: Record<string, Resource> = {
     imageField: "image",
     fields: [
       { name: "title", label: "Caption", type: "text" },
-      { name: "tab", label: "Tab", type: "select", options: ["Haldi", "Mehndi", "Festivities", "Wedding", "Reception"] },
+      { name: "tab", label: "Tab", type: "select", options: ["Haldi", "Mehndi", "Sangeet", "Wedding", "Reception"] },
       { name: "image", label: "Image", type: "image" },
       { name: "sort_order", label: "Order", type: "number" },
     ],

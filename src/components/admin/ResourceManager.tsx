@@ -174,6 +174,17 @@ function DeleteButton({
   );
 }
 
+/** "Decor & Production" -> "decor-and-production" */
+function slugify(text: string): string {
+  return text
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 /* --------------------------------------------------------------------------- */
 function RecordForm({
   resource,
@@ -215,6 +226,16 @@ function RecordForm({
       )
         v = [];
       if (v === "") v = null;
+      // The database requires a slug, so build one from the title when it's left
+      // blank. New entries also have typed slugs tidied; saved URLs are kept.
+      if (f.type === "slug" && (initial.id == null || !v)) {
+        v = slugify(String(v || values[resource.titleField] || ""));
+        if (!v) {
+          setError("Please enter a title first.");
+          setSaving(false);
+          return;
+        }
+      }
       payload[f.name] = v;
     }
 

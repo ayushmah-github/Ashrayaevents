@@ -17,8 +17,8 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  // The About page has its own look: a beige bar with black logo and links.
-  const beige = pathname === "/about";
+  // The About page has its own look: a page-coloured bar with black logo and links.
+  const light = pathname === "/about";
   // These pages open on a cream background rather than a banner, so the white
   // logo and links need a solid bar behind them.
   const solid =
@@ -46,8 +46,8 @@ export default function Navbar() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out",
-        beige
-          ? "bg-[#eee0ce] text-black"
+        light
+          ? "bg-cream text-black"
           : open || solid
             ? "bg-ink/95 text-cream backdrop-blur-md"
             : "bg-gradient-to-b from-black/50 via-black/15 to-transparent text-cream",
@@ -56,7 +56,7 @@ export default function Navbar() {
     >
       <nav className="flex w-full items-center justify-between px-5 py-4 sm:px-8 min-[700px]:flex-col min-[700px]:gap-3 xl:flex-row">
         <Logo
-          className={beige ? "text-black [&_.font-nav]:text-black!" : "text-cream"}
+          className={light ? "text-black [&_.font-nav]:text-black!" : "text-cream"}
           size="lg"
           showTagline
         />
@@ -72,7 +72,7 @@ export default function Navbar() {
                   href={link.href}
                   className={cn(
                     "inline-block text-[11px] font-medium uppercase tracking-[0.1em] lg:text-[12px] lg:tracking-[0.16em] xl:text-[13px] transition-colors",
-                    beige
+                    light
                       ? cn("hover:text-maroon", active ? "text-maroon" : "text-black")
                       : cn("hover:text-gold", active ? "text-gold" : "text-cream/90"),
                   )}
@@ -107,7 +107,7 @@ export default function Navbar() {
             transition={{ duration: 0.3 }}
             className={cn(
               "overflow-hidden min-[700px]:hidden",
-              beige ? "bg-[#eee0ce]" : "bg-ink/95",
+              light ? "bg-cream" : "bg-ink/95",
             )}
           >
             <ul className="font-nav flex flex-col gap-1 px-1 pb-6 pt-2 sm:px-4">
@@ -117,7 +117,7 @@ export default function Navbar() {
                     href={link.href}
                     className={cn(
                       "block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em]",
-                      beige
+                      light
                         ? "text-black hover:bg-black/5 hover:text-maroon"
                         : "text-cream/90 hover:bg-white/10 hover:text-gold",
                     )}

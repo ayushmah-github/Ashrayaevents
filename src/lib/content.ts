@@ -265,15 +265,14 @@ export const howItWorksSteps: HowItWorksStep[] = [
       {
         heading: "We Review Your Enquiry",
         body: "Once you reach out to us, our team carefully reviews and evaluates every detail of your enquiry, including your wedding dates, preferred destination, guest count, budget, and overall vision. This helps us understand your requirements, assess the scope of your celebration, and prepare for a personalized introductory call where we can offer the right guidance and planning approach for your wedding.",
-        image:
-          "https://images.unsplash.com/photo-1519741497674-611481863552?w=1000&q=70&auto=format&fit=crop",
+        image: "/how-it-works/introductory-call.jpg",
         ctaLabel: "Fill Your Form",
       },
       {
         heading: "Discovery Consultation",
         body: "We schedule a personalized consultation to understand your vision, preferences, and unique requirements in detail. This is an opportunity for you to share your ideas, expectations, and priorities while we answer your questions, offer expert guidance, and discuss how we can bring your dream celebration to life with a planning approach tailored specifically to you.",
         image:
-          "https://images.unsplash.com/photo-1511578314322-379afb476865?w=1000&q=70&auto=format&fit=crop",
+          "/how-it-works/discovery-consultation.jpg",
       },
     ],
   },
@@ -292,7 +291,7 @@ export const howItWorksSteps: HowItWorksStep[] = [
         heading: "Confirmation & Onboarding",
         body: "Once the contract is signed and your wedding dates are officially confirmed, we begin the onboarding process by reserving your dates, completing the necessary formalities, and introducing you to your dedicated wedding planning team. From this stage onwards, our team works closely with you to ensure a smooth, organized, and seamless planning journey.",
         image:
-          "https://images.unsplash.com/photo-1533928298208-27ff66555d8d?w=1000&q=70&auto=format&fit=crop",
+          "/how-it-works/confirmation-onboarding.jpg",
       },
     ],
   },
@@ -306,13 +305,13 @@ export const howItWorksSteps: HowItWorksStep[] = [
         heading: "Vision & Design",
         body: "Together, we bring your wedding vision to life by finalizing the theme, design concepts, décor elements, guest experience, entertainment, hospitality, and every creative detail. Our team thoughtfully curates each aspect to reflect your personality, preferences, and the overall essence of your celebration.",
         image:
-          "https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=1000&q=70&auto=format&fit=crop",
+          "/how-it-works/setup-team.jpg",
       },
       {
         heading: "Planning & Coordination",
         body: "Our team meticulously manages every aspect of your wedding journey, including timelines, vendor coordination, logistics, permissions, guest management, and all operational details. With seamless planning and constant coordination, we ensure every element comes together perfectly for a stress-free and unforgettable celebration.",
         image:
-          "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=1000&q=70&auto=format&fit=crop",
+          "/how-it-works/setup-team.jpg",
       },
     ],
   },
@@ -325,13 +324,13 @@ export const howItWorksSteps: HowItWorksStep[] = [
         heading: "Seamless Execution",
         body: "From the first ceremony to the final farewell, our team takes care of every detail with precision and dedication. We manage on-ground coordination, vendor execution, guest experience, and every moving element behind the scenes, allowing you to be fully present and cherish every moment of your celebration.",
         image:
-          "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1000&q=70&auto=format&fit=crop",
+          "/how-it-works/wedding-day.jpg",
       },
       {
         heading: "Post-Wedding Wrap-up",
         body: "We take care of the final details after your celebration, including vendor closures, final coordination, and necessary handovers. Our team ensures a smooth conclusion to your wedding journey, allowing you to relive your special moments while we handle the details behind the scenes.",
         image:
-          "https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=1000&q=70&auto=format&fit=crop",
+          "/how-it-works/post-wedding.jpg",
       },
     ],
   },

@@ -56,10 +56,10 @@ export default async function HowItWorksPage() {
       {/* Intro: H1 + subtitle with a vertical gold accent bar, primary CTA, step navigator */}
       {intro.isPublished && (
         <Section tone="cream" className="text-center">
-          <Reveal className="mx-auto max-w-2xl">
+          <Reveal className="mx-auto max-w-5xl">
             <div className="inline-flex items-stretch gap-4 text-left">
               <span className="w-1 flex-none self-stretch rounded-full bg-gold" aria-hidden />
-              <h1 className="text-4xl text-ink sm:text-5xl text-balance">
+              <h1 className="whitespace-nowrap text-[clamp(1rem,5.2vw,3rem)] text-ink">
                 {intro.title || "Your Dream Wedding in 4 Simple Steps"}
               </h1>
             </div>

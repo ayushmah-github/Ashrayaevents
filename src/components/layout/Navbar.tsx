@@ -17,10 +17,11 @@ export default function Navbar() {
   const [hidden, setHidden] = useState(false);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  // The About page has its own look: a beige bar with black logo and links.
+  const beige = pathname === "/about";
   // These pages open on a cream background rather than a banner, so the white
   // logo and links need a solid bar behind them.
   const solid =
-    pathname === "/about" ||
     [
       "/privacy-policy",
       "/terms-and-conditions",
@@ -44,15 +45,21 @@ export default function Navbar() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 text-cream transition-transform duration-300 ease-out",
-        open || solid
-          ? "bg-ink/95 backdrop-blur-md"
-          : "bg-gradient-to-b from-black/50 via-black/15 to-transparent",
+        "fixed inset-x-0 top-0 z-50 transition-transform duration-300 ease-out",
+        beige
+          ? "bg-[#eee0ce] text-black"
+          : open || solid
+            ? "bg-ink/95 text-cream backdrop-blur-md"
+            : "bg-gradient-to-b from-black/50 via-black/15 to-transparent text-cream",
         hidden && !open ? "-translate-y-full" : "translate-y-0",
       )}
     >
       <nav className="flex w-full items-center justify-between px-5 py-4 sm:px-8 min-[700px]:flex-col min-[700px]:gap-3 xl:flex-row">
-        <Logo className="text-cream" size="lg" showTagline />
+        <Logo
+          className={beige ? "text-black [&_.font-nav]:text-black!" : "text-cream"}
+          size="lg"
+          showTagline
+        />
 
         {/* Desktop links */}
         <ul className="font-nav hidden flex-wrap items-center justify-center gap-x-5 gap-y-2 min-[700px]:flex xl:gap-8">
@@ -64,8 +71,10 @@ export default function Navbar() {
                 <Link
                   href={link.href}
                   className={cn(
-                    "inline-block text-[11px] font-medium uppercase tracking-[0.1em] lg:text-[12px] lg:tracking-[0.16em] xl:text-[13px] text-cream/90 transition-colors hover:text-gold",
-                    active && "text-gold",
+                    "inline-block text-[11px] font-medium uppercase tracking-[0.1em] lg:text-[12px] lg:tracking-[0.16em] xl:text-[13px] transition-colors",
+                    beige
+                      ? cn("hover:text-maroon", active ? "text-maroon" : "text-black")
+                      : cn("hover:text-gold", active ? "text-gold" : "text-cream/90"),
                   )}
                 >
                   {link.label}
@@ -78,7 +87,7 @@ export default function Navbar() {
         {/* Mobile toggle */}
         <button
           onClick={() => setOpen((v) => !v)}
-          className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 text-cream min-[700px]:hidden"
+          className="relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 min-[700px]:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -96,14 +105,22 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="overflow-hidden bg-ink/95 min-[700px]:hidden"
+            className={cn(
+              "overflow-hidden min-[700px]:hidden",
+              beige ? "bg-[#eee0ce]" : "bg-ink/95",
+            )}
           >
             <ul className="font-nav flex flex-col gap-1 px-1 pb-6 pt-2 sm:px-4">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em] text-cream/90 hover:bg-white/10 hover:text-gold"
+                    className={cn(
+                      "block rounded-xl px-4 py-3 text-sm font-medium uppercase tracking-[0.12em]",
+                      beige
+                        ? "text-black hover:bg-black/5 hover:text-maroon"
+                        : "text-cream/90 hover:bg-white/10 hover:text-gold",
+                    )}
                   >
                     {link.label}
                   </Link>

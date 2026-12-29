@@ -3,6 +3,7 @@ import { navLinks, site } from "@/lib/site";
 import { getServices } from "@/lib/cms/content";
 import Container from "@/components/ui/Container";
 import Logo from "@/components/layout/Logo";
+import ContactIcon, { type ContactIconName } from "@/components/ui/ContactIcon";
 import SocialIcons from "@/components/layout/SocialIcons";
 
 const legalLinks = [
@@ -18,7 +19,7 @@ export default async function Footer() {
   return (
     <footer className="site-copy border-t border-maroon/10 bg-[#eee0ce] text-ink">
       <Container className="pt-16 pb-28" size="wide">
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.4fr] lg:gap-8 xl:gap-12">
+        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.5fr_0.8fr_1.05fr_1.55fr] lg:gap-8 xl:gap-12">
           {/* Brand */}
           <div className="lg:col-span-1">
             {/* Same lockup as the navbar; its tagline is white there, maroon on beige. */}
@@ -47,7 +48,7 @@ export default async function Footer() {
               Services
             </h3>
             <ul className="mt-5 space-y-3 text-sm">
-              {services.slice(0, 5).map((s) => (
+              {services.map((s) => (
                 <li key={s.slug}>
                   <Link
                     href={`/services#${s.slug}`}
@@ -65,31 +66,20 @@ export default async function Footer() {
             <h3 className="text-sm font-semibold uppercase tracking-widest text-maroon">
               Get in touch
             </h3>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-5 space-y-3 text-[13px] xl:text-sm">
               {site.contact.phones.map((p) => (
-                <li key={p.href}>
-                  <a href={p.href} className="hover:text-maroon">
-                    {p.display}
-                  </a>
-                </li>
+                <ContactLine key={p.href} icon="phone" href={p.href}>
+                  {p.display}
+                </ContactLine>
               ))}
               {site.contact.emails.map((email) => (
-                <li key={email}>
-                  <a href={`mailto:${email}`} className="break-all hover:text-maroon">
-                    {email}
-                  </a>
-                </li>
+                <ContactLine key={email} icon="mail" href={`mailto:${email}`}>
+                  {email}
+                </ContactLine>
               ))}
-              <li>
-                <a
-                  href={site.contact.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-ink-soft hover:text-maroon"
-                >
-                  {site.contact.address}
-                </a>
-              </li>
+              <ContactLine icon="pin" href={site.contact.mapUrl}>
+                {site.contact.address}
+              </ContactLine>
             </ul>
           </div>
         </div>
@@ -113,5 +103,29 @@ export default async function Footer() {
         </div>
       </Container>
     </footer>
+  );
+}
+
+function ContactLine({
+  icon,
+  href,
+  children,
+}: {
+  icon: ContactIconName;
+  href: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <li>
+      <a
+        href={href}
+        target={href.startsWith("http") ? "_blank" : undefined}
+        rel="noopener noreferrer"
+        className="flex items-center gap-2 hover:text-maroon xl:gap-3"
+      >
+        <ContactIcon name={icon} className="h-7 w-7 xl:h-8 xl:w-8" />
+        <span className="min-w-0 [overflow-wrap:anywhere]">{children}</span>
+      </a>
+    </li>
   );
 }

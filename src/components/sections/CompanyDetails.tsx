@@ -1,9 +1,10 @@
-import { Fragment, type ReactNode } from "react";
+import { Fragment } from "react";
 import Reveal from "@/components/ui/Reveal";
 import { site } from "@/lib/site";
 import { whatsappLink } from "@/lib/utils";
 import Button from "@/components/ui/Button";
 import Logo from "@/components/layout/Logo";
+import ContactIcon, { type ContactIconName } from "@/components/ui/ContactIcon";
 
 /**
  * Company details block — address, contact, hours + map. Sits near the foot of
@@ -19,37 +20,22 @@ export default function CompanyDetails() {
         <ul className="mt-5 divide-y divide-gold/25 border-y border-gold/25 font-serif text-[13px] font-medium leading-snug text-[#262626]">
           <Row
             label="Call"
-            icon={<path d="M6.6 3.5H4.5a1 1 0 0 0-1 1.100C4.200 13 11 19.800 19.400 20.500a1 1 0 0 0 1.100-1v-2.700a1 1 0 0 0-.8-1l-3.200-.7a1 1 0 0 0-1 .4l-1 1.300a13 13 0 0 1-7.300-7.300l1.300-1a1 1 0 0 0 .4-1l-.7-3.200a1 1 0 0 0-1-.8Z" />}
+            icon="phone"
             items={site.contact.phones.map((p) => ({ text: p.display, href: p.href }))}
           />
           <Row
             label="Email"
-            icon={
-              <>
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m4 7 8 6 8-6" />
-              </>
-            }
+            icon="mail"
             items={site.contact.emails.map((email) => ({ text: email, href: `mailto:${email}` }))}
           />
           <Row
             label="Address"
-            icon={
-              <>
-                <path d="M12 21s7-6.200 7-11.500a7 7 0 1 0-14 0C5 14.800 12 21 12 21Z" />
-                <circle cx="12" cy="9.5" r="2.5" />
-              </>
-            }
+            icon="pin"
             items={[{ text: site.contact.address, href: site.contact.mapUrl }]}
           />
           <Row
             label="Hours"
-            icon={
-              <>
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v5l3 2" />
-              </>
-            }
+            icon="clock"
             items={[{ text: "Every day, 10am – 7pm" }]}
           />
         </ul>
@@ -89,25 +75,12 @@ function Row({
   items,
 }: {
   label: string;
-  icon: ReactNode;
+  icon: ContactIconName;
   items: { text: string; href?: string }[];
 }) {
   return (
     <li className="flex items-center gap-3 py-2.5 sm:gap-4">
-      <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full border border-gold/50 bg-gold/10 text-maroon">
-        <svg
-          viewBox="0 0 24 24"
-          className="h-[18px] w-[18px]"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden
-        >
-          {icon}
-        </svg>
-      </span>
+      <ContactIcon name={icon} className="h-10 w-10" />
       <span className="sr-only">{label}: </span>
       <span className="min-w-0 [overflow-wrap:anywhere]">
         {items.map((item, i) => (

@@ -6,9 +6,9 @@ import { RESOURCES } from "@/lib/admin/resources";
 /**
  * Curated single-page dashboard for everything on the public /about page —
  * a narrative journey (Hero, Founder, Approach, Personal by Design, Journey,
- * Recognitions, Destinations, CTA), each text section with its own
+ * Destinations, Banner, CTA), each text section with its own
  * Published/Draft switch and SEO fields, plus embedded managers for the
- * list-style sections (Recognitions, Destinations).
+ * list-style Destinations section.
  */
 export default function AboutEditorPage() {
   return (
@@ -56,9 +56,9 @@ export default function AboutEditorPage() {
           sectionKey="about_approach"
           title="Our Approach"
           fields={[
-            { name: "subtitle", label: "Small label above the heading", help: "Defaults to \"Our approach\"." },
             { name: "title", label: "Heading" },
             { name: "body_markdown", label: "Body text", type: "textarea" },
+            { name: "media_url", label: "Photo (optional, shown beside the text)", type: "image" },
           ]}
         />
 
@@ -66,9 +66,9 @@ export default function AboutEditorPage() {
           sectionKey="about_personal"
           title="Personal by Design"
           fields={[
-            { name: "subtitle", label: "Small label above the heading", help: "Defaults to \"Our philosophy\"." },
             { name: "title", label: "Heading" },
             { name: "body_markdown", label: "Body text", type: "textarea" },
+            { name: "media_url", label: "Photo (optional, shown beside the text)", type: "image" },
           ]}
         />
 
@@ -83,29 +83,26 @@ export default function AboutEditorPage() {
           ]}
         />
 
-        <Divider label="Recognised Excellence (Awards)" />
-        <AboutSectionEditor
-          sectionKey="about_recognitions"
-          title="Awards — Section Heading"
-          fields={[
-            { name: "subtitle", label: "Small label above the heading", help: "Defaults to \"Recognised excellence\"." },
-            { name: "title", label: "Heading", help: "Defaults to \"Honoured, but not defined by it\"." },
-            { name: "body_markdown", label: "Closing note below the awards list", type: "textarea" },
-          ]}
-        />
-        <ResourceManager resource={RESOURCES.recognitions} />
-
         <Divider label="Destinations We Cover" />
         <AboutSectionEditor
           sectionKey="about_destinations"
-          title="Destinations — Section Heading"
+          title="Destinations — Heading & Photo"
           fields={[
-            { name: "subtitle", label: "Small label above the heading", help: "Defaults to \"Where we celebrate\"." },
             { name: "title", label: "Heading", help: "Defaults to \"Destinations\"." },
             { name: "body_markdown", label: "Intro text (optional)", type: "textarea" },
+            { name: "media_url", label: "Photo on the right of the list", type: "image" },
           ]}
         />
         <ResourceManager resource={RESOURCES.destinations} />
+
+        <Divider label="Banner below Destinations" />
+        <AboutSectionEditor
+          sectionKey="about_banner"
+          title="Full-width banner"
+          fields={[
+            { name: "media_url", label: "Banner photo (nothing shows until one is added)", type: "image" },
+          ]}
+        />
 
         <Divider label="Instagram Feed" />
         <AboutSectionEditor

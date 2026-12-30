@@ -2,18 +2,20 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import ScatteredCollage from "@/components/sections/ScatteredCollage";
 import InstagramStrip from "@/components/sections/InstagramStrip";
 import InquiryDrawer from "@/components/shared/InquiryDrawer";
 import { collageImages as fallbackGallery } from "@/lib/content";
-import { getPageContent, getRecognitions, getDestinations, getFounders } from "@/lib/cms/about";
+import { getPageContent, getDestinations, getFounders } from "@/lib/cms/about";
 
 const DEFAULT_DESCRIPTION =
   "Meet Ashraya Events — a wedding & event planning studio crafting warm, elegant, unforgettable celebrations.";
 const DEFAULT_FOUNDER_IMAGE =
   "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=70&auto=format&fit=crop";
+const DEFAULT_DESTINATIONS_IMAGE = "/how-it-works/wedding-day.jpg";
 const DEFAULT_JOURNEY_IMAGE =
   "https://images.unsplash.com/photo-1519741497674-611481863552?w=1000&q=70&auto=format&fit=crop";
 
@@ -26,6 +28,70 @@ We study the psychology of spaces — how setting, design and the smallest detai
 
 const CTA_LINK_CLASS =
   "mt-5 inline-block border-b-2 border-maroon pb-1 text-xs font-semibold uppercase tracking-widest text-maroon transition-colors hover:border-gold-dark hover:text-gold-dark";
+
+/** Founder bios are typed in the admin with *stars* around phrases to stress. */
+function boldStars(text: string) {
+  return text
+    .split(/(\*{1,2}[^*\n]+\*{1,2})/)
+    .map((part, i) =>
+      i % 2 ? (
+        <strong key={i} className="font-bold text-ink">
+          {part.replace(/^\*+|\*+$/g, "")}
+        </strong>
+      ) : (
+        part
+      ),
+    );
+}
+
+/** A heading and text, centred on its own or beside a photo added in the admin. */
+function TextSection({
+  tone,
+  title,
+  body,
+  image,
+  imageRight,
+}: {
+  tone: "sand" | "cream";
+  title: string;
+  body: string;
+  image?: string;
+  imageRight?: boolean;
+}) {
+  const text = (
+    <Reveal className={image ? "" : "mx-auto max-w-3xl text-center"}>
+      <h2 className="text-4xl text-ink sm:text-5xl text-balance">{title}</h2>
+      <div
+        className={`mt-6 whitespace-pre-line text-lg leading-relaxed text-ink-soft ${
+          image ? "" : "text-left sm:text-center"
+        }`}
+      >
+        {body}
+      </div>
+    </Reveal>
+  );
+
+  if (!image) return <Section tone={tone}>{text}</Section>;
+
+  return (
+    <Section tone={tone}>
+      <div className="grid items-center gap-12 lg:grid-cols-2">
+        <Reveal className={imageRight ? "lg:order-2" : ""}>
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-xl2)] shadow-[var(--shadow-soft)]">
+            <Image
+              src={image}
+              alt={title}
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+            />
+          </div>
+        </Reveal>
+        {text}
+      </div>
+    </Section>
+  );
+}
 
 export const dynamic = "force-dynamic";
 
@@ -44,10 +110,9 @@ export default async function AboutPage() {
     personal,
     journey,
     foundersSection,
-    recognitionsSection,
     destinationsSection,
+    bannerSection,
     instagramSection,
-    recognitions,
     destinations,
     founders,
   ] = await Promise.all([
@@ -56,10 +121,9 @@ export default async function AboutPage() {
     getPageContent("about_personal"),
     getPageContent("about_journey"),
     getPageContent("about_founders"),
-    getPageContent("about_recognitions"),
     getPageContent("about_destinations"),
+    getPageContent("about_banner"),
     getPageContent("about_instagram"),
-    getRecognitions(),
     getDestinations(),
     getFounders(),
   ]);
@@ -151,8 +215,10 @@ export default async function AboutPage() {
                     </p>
                   )}
                   <div className="mt-6 whitespace-pre-line text-lg leading-relaxed text-ink-soft">
-                    {f.bio ||
-                      "[PLACEHOLDER] The founder's story — what led them to start Ashraya Events, their planning philosophy, and what they bring to every celebration."}
+                    {boldStars(
+                      f.bio ||
+                        "[PLACEHOLDER] The founder's story — what led them to start Ashraya Events, their planning philosophy, and what they bring to every celebration.",
+                    )}
                   </div>
                 </Reveal>
               </div>
@@ -163,34 +229,29 @@ export default async function AboutPage() {
 
       {/* Our Approach */}
       {approach.isPublished && (
-        <Section tone="sand">
-          <Reveal className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow text-gold-dark">{approach.subtitle || "Our approach"}</p>
-            <h2 className="mt-4 text-4xl text-ink sm:text-5xl text-balance">
-              {approach.title || "Our Approach"}
-            </h2>
-            <div className="mx-auto mt-6 space-y-4 whitespace-pre-line text-left text-lg leading-relaxed text-ink-soft sm:text-center">
-              {approach.bodyMarkdown ||
-                "We believe planning a celebration is about more than logistics — it's about understanding people, emotions and the story behind every gathering. We take on a limited number of events at a time, so we can give each one our full creativity and attention, from the first conversation to the very last farewell."}
-            </div>
-          </Reveal>
-        </Section>
+        <TextSection
+          tone="sand"
+          title={approach.title || "Our Approach"}
+          body={
+            approach.bodyMarkdown ||
+            "We believe planning a celebration is about more than logistics — it's about understanding people, emotions and the story behind every gathering. We take on a limited number of events at a time, so we can give each one our full creativity and attention, from the first conversation to the very last farewell."
+          }
+          image={approach.mediaUrl}
+        />
       )}
 
       {/* Personal by Design */}
       {personal.isPublished && (
-        <Section tone="cream">
-          <Reveal className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow text-gold-dark">{personal.subtitle || "Our philosophy"}</p>
-            <h2 className="mt-4 text-4xl text-ink sm:text-5xl text-balance">
-              {personal.title || "Personal by Design"}
-            </h2>
-            <div className="mx-auto mt-6 space-y-4 whitespace-pre-line text-left text-lg leading-relaxed text-ink-soft sm:text-center">
-              {personal.bodyMarkdown ||
-                "What defines an Ashraya celebration is the personalisation behind it — the small, thoughtful details that turn an event into a memory. A colour palette that reflects you, a welcome note in your own words, a detail only your closest guests will notice. Behind every relaxed, effortless day sits a meticulously planned one."}
-            </div>
-          </Reveal>
-        </Section>
+        <TextSection
+          tone="cream"
+          title={personal.title || "Personal by Design"}
+          body={
+            personal.bodyMarkdown ||
+            "What defines an Ashraya celebration is the personalisation behind it — the small, thoughtful details that turn an event into a memory. A colour palette that reflects you, a welcome note in your own words, a detail only your closest guests will notice. Behind every relaxed, effortless day sits a meticulously planned one."
+          }
+          image={personal.mediaUrl}
+          imageRight
+        />
       )}
 
       {/* Our Journey */}
@@ -222,61 +283,59 @@ export default async function AboutPage() {
         </Section>
       )}
 
-      {/* Recognised Excellence */}
-      {recognitions.length > 0 && recognitionsSection.isPublished && (
-        <Section tone="cream">
-          <SectionHeading
-            eyebrow={recognitionsSection.subtitle || "Recognised excellence"}
-            title={recognitionsSection.title || "Honoured, but not defined by it"}
-          />
-          <ul className="mx-auto mt-10 max-w-xl space-y-4">
-            {recognitions.map((r, i) => (
-              <Reveal key={r} delayIndex={i % 4}>
-                <li className="flex items-start gap-3 rounded-2xl bg-white p-5 shadow-[0_10px_40px_-30px_rgba(74,16,32,0.4)]">
-                  <span className="mt-0.5 text-gold-dark">✦</span>
-                  <span className="text-ink">{r}</span>
-                </li>
-              </Reveal>
-            ))}
-          </ul>
-          <p className="mx-auto mt-8 max-w-xl whitespace-pre-line text-center text-ink-soft">
-            {recognitionsSection.bodyMarkdown ||
-              "While these honours mean a great deal to us, our greatest reward is still hearing a couple say their celebration felt truly like them."}
-          </p>
-        </Section>
+      {/* Destinations: names on the left, a full-height photo on the right */}
+      {destinations.length > 0 && destinationsSection.isPublished && (
+        <section className="bg-sand">
+          <Container className="grid lg:grid-cols-[1.7fr_1fr] lg:gap-16">
+            <Reveal className="py-14 sm:py-20">
+              <h2 className="text-[clamp(1.75rem,9vw,3.75rem)] uppercase tracking-[0.08em] text-ink">
+                {destinationsSection.title || "Destinations"}
+              </h2>
+              {destinationsSection.bodyMarkdown && (
+                <p className="mt-5 text-lg text-ink-soft">{destinationsSection.bodyMarkdown}</p>
+              )}
+              {[
+                { label: "India", places: domestic },
+                { label: "International", places: international },
+              ]
+                .filter((group) => group.places.length > 0)
+                .map((group) => (
+                  <div key={group.label} className="mt-8">
+                    <h3 className="text-2xl font-bold text-ink">{group.label}</h3>
+                    <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-2 text-xl text-ink">
+                      {group.places.map((d) => (
+                        <li key={d.name} className="whitespace-nowrap">
+                          • {d.name}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+            </Reveal>
+            <div className="relative -mx-5 min-h-[420px] sm:-mx-8 lg:mx-0 lg:min-h-[640px]">
+              <Image
+                src={destinationsSection.mediaUrl || DEFAULT_DESTINATIONS_IMAGE}
+                alt="Wedding destinations"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+          </Container>
+        </section>
       )}
 
-      {/* Destinations */}
-      {destinations.length > 0 && destinationsSection.isPublished && (
-        <Section tone="sand">
-          <SectionHeading
-            eyebrow={destinationsSection.subtitle || "Where we celebrate"}
-            title={destinationsSection.title || "Destinations"}
-            intro={destinationsSection.bodyMarkdown}
+      {/* Full-width banner, shown once a photo is added in the admin */}
+      {bannerSection.isPublished && bannerSection.mediaUrl && (
+        <div className="relative h-[55vh] min-h-72 w-full lg:h-[80vh]">
+          <Image
+            src={bannerSection.mediaUrl}
+            alt={bannerSection.title || "Ashraya Events celebration"}
+            fill
+            sizes="100vw"
+            className="object-cover"
           />
-          <div className="mx-auto mt-12 grid max-w-2xl gap-10 sm:grid-cols-2">
-            {domestic.length > 0 && (
-              <Reveal>
-                <h3 className="text-xl text-maroon">India</h3>
-                <ul className="mt-4 space-y-2 text-ink-soft">
-                  {domestic.map((d) => (
-                    <li key={d.name}>{d.name}</li>
-                  ))}
-                </ul>
-              </Reveal>
-            )}
-            {international.length > 0 && (
-              <Reveal delayIndex={1}>
-                <h3 className="text-xl text-maroon">International</h3>
-                <ul className="mt-4 space-y-2 text-ink-soft">
-                  {international.map((d) => (
-                    <li key={d.name}>{d.name}</li>
-                  ))}
-                </ul>
-              </Reveal>
-            )}
-          </div>
-        </Section>
+        </div>
       )}
 
       {/* Instagram */}

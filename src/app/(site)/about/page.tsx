@@ -6,6 +6,7 @@ import Container from "@/components/ui/Container";
 import Reveal from "@/components/ui/Reveal";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import ScatteredCollage from "@/components/sections/ScatteredCollage";
+import AboutFaqs from "@/components/sections/AboutFaqs";
 import InstagramStrip from "@/components/sections/InstagramStrip";
 import InquiryDrawer from "@/components/shared/InquiryDrawer";
 import { collageImages as fallbackGallery } from "@/lib/content";
@@ -150,7 +151,7 @@ export default async function AboutPage() {
           in an underlined text-link CTA — matches the reference site's
           layout exactly, instead of a full-width banner + separate sections. */}
       {hero.isPublished && (
-        <Section tone="cream" className="pt-28 sm:pt-40 lg:pt-40 xl:pt-32">
+        <Section tone="cream" className="pt-28 pb-0! sm:pt-40 lg:pt-40 xl:pt-32">
           <Breadcrumb flush items={[{ label: "Home", href: "/" }, { label: "About" }]} />
 
           <div className="mt-10 grid gap-12 lg:grid-cols-2 lg:items-start">
@@ -178,15 +179,13 @@ export default async function AboutPage() {
       {/* Founder Spotlight — full bio for each founder (Ashraya has two). Alternates the photo
           side per founder, same pattern as Our Journey below. */}
       {founders.length > 0 && (
-        <Section id="founder-story" tone="cream" className="scroll-mt-28">
+        <Section id="founder-story" tone="cream" className="scroll-mt-28 pt-12! lg:pt-16!">
+          {/* One heading only; a saved "Founder" title gives way to it. */}
           <SectionHeading
-            eyebrow={
-              foundersSection.subtitle ||
-              (founders.length > 1 ? "Meet the team" : "Meet the founder")
-            }
             title={
-              foundersSection.title ||
-              (founders.length > 1 ? "The People Behind Ashraya" : founders[0].name)
+              foundersSection.title && foundersSection.title.trim() !== "Founder"
+                ? foundersSection.title
+                : "Meet the team"
             }
             intro={foundersSection.bodyMarkdown}
           />
@@ -288,7 +287,7 @@ export default async function AboutPage() {
         <section
           // A strip of space keeps the list and photo clear of the banner below.
           className={
-            bannerSection.isPublished && bannerSection.mediaUrl ? "bg-sand pb-10 lg:pb-16" : "bg-sand"
+            bannerSection.isPublished && bannerSection.mediaUrl ? "bg-cream pb-10 lg:pb-16" : "bg-cream"
           }
         >
           <Container className="grid lg:grid-cols-[1.7fr_1fr] lg:gap-16">
@@ -349,6 +348,8 @@ export default async function AboutPage() {
           </div>
         </div>
       )}
+
+      <AboutFaqs india={domestic.map((d) => d.name)} abroad={international.map((d) => d.name)} />
 
       {/* Instagram */}
       {instagramSection.isPublished && (

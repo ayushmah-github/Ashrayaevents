@@ -46,8 +46,7 @@ export default function AboutEditorPage() {
           sectionKey="about_founders"
           title="Founders — Section Heading"
           fields={[
-            { name: "subtitle", label: "Small label above the heading", help: "Defaults to \"Meet the team\"." },
-            { name: "title", label: "Heading", help: "Defaults to \"The People Behind Ashraya\"." },
+            { name: "title", label: "Heading", help: "Defaults to \"Meet the team\"." },
             { name: "body_markdown", label: "Intro text (optional)", type: "textarea" },
           ]}
         />

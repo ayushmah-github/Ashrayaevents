@@ -100,6 +100,7 @@ export default function AboutEditorPage() {
           sectionKey="about_banner"
           title="Full-width banner"
           fields={[
+            { name: "title", label: "Line shown on the banner", help: "Leave empty to keep \"Memories preserved in images…\"." },
             { name: "media_url", label: "Banner photo (nothing shows until one is added)", type: "image" },
           ]}
         />

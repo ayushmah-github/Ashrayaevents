@@ -285,7 +285,12 @@ export default async function AboutPage() {
 
       {/* Destinations: names on the left, a full-height photo on the right */}
       {destinations.length > 0 && destinationsSection.isPublished && (
-        <section className="bg-sand">
+        <section
+          // A strip of space keeps the list and photo clear of the banner below.
+          className={
+            bannerSection.isPublished && bannerSection.mediaUrl ? "bg-sand pb-10 lg:pb-16" : "bg-sand"
+          }
+        >
           <Container className="grid lg:grid-cols-[1.7fr_1fr] lg:gap-16">
             <Reveal className="py-14 sm:py-20">
               <h2 className="text-[clamp(1.75rem,9vw,3.75rem)] uppercase tracking-[0.08em] text-ink">
@@ -330,11 +335,17 @@ export default async function AboutPage() {
         <div className="relative h-[55vh] min-h-72 w-full lg:h-[80vh]">
           <Image
             src={bannerSection.mediaUrl}
-            alt={bannerSection.title || "Ashraya Events celebration"}
+            alt="Ashraya Events celebration"
             fill
             sizes="100vw"
             className="object-cover"
           />
+          <div className="absolute inset-0 flex items-center justify-center bg-black/35 px-6">
+            <p className="max-w-4xl text-center font-serif text-2xl uppercase leading-snug tracking-[0.08em] text-cream text-balance sm:text-4xl">
+              {bannerSection.title ||
+                "Memories preserved in images that are elegant and timeless with an editorial flair."}
+            </p>
+          </div>
         </div>
       )}
 

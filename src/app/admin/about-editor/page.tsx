@@ -111,7 +111,7 @@ export default function AboutEditorPage() {
           title="Instagram — Section Heading"
           fields={[
             { name: "subtitle", label: "Small label above the heading", help: "Defaults to \"Follow along\"." },
-            { name: "title", label: "Heading", help: "Defaults to \"Moments, as they happen\"." },
+            { name: "title", label: "Heading", help: "Defaults to \"Follow us on Instagram\"." },
             { name: "body_markdown", label: "Intro text (optional)", type: "textarea" },
           ]}
         />

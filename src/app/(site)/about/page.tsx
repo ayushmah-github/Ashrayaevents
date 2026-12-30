@@ -258,7 +258,7 @@ export default async function AboutPage() {
       {journey.isPublished && (
         <Section tone="sand">
           <div className="grid items-center gap-12 lg:grid-cols-2">
-            <Reveal delayIndex={1} className="order-2 lg:order-1">
+            <Reveal delayIndex={1} className="order-2">
               <p className="eyebrow text-gold-dark">{journey.subtitle || "Our journey"}</p>
               <h2 className="mt-4 text-4xl text-ink sm:text-5xl text-balance">
                 {journey.title || "A Journey Beyond Borders"}
@@ -268,7 +268,7 @@ export default async function AboutPage() {
                   "[PLACEHOLDER] Ashraya Events began with a simple belief — that every celebration deserves to feel personal and unforgettable. What started small has grown into a studio trusted for weddings and events across cities and destinations, each one carrying the same philosophy: thoughtful, elegant, and designed around you."}
               </div>
             </Reveal>
-            <Reveal className="order-1 lg:order-2">
+            <Reveal className="order-1">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-xl2)] shadow-[var(--shadow-soft)]">
                 <Image
                   src={journey.mediaUrl || DEFAULT_JOURNEY_IMAGE}
@@ -340,8 +340,9 @@ export default async function AboutPage() {
             sizes="100vw"
             className="object-cover"
           />
-          <div className="absolute inset-0 flex items-center justify-center bg-black/35 px-6">
-            <p className="max-w-4xl text-center font-serif text-2xl uppercase leading-snug tracking-[0.08em] text-cream text-balance sm:text-4xl">
+          {/* Small spaced capitals, low and right of centre, as on the reference */}
+          <div className="absolute inset-0 bg-black/25">
+            <p className="font-nav absolute inset-x-5 bottom-8 text-xs uppercase leading-loose tracking-[0.22em] text-white sm:left-[45%] sm:right-8 sm:bottom-[22%] sm:max-w-[40rem] sm:text-base">
               {bannerSection.title ||
                 "Memories preserved in images that are elegant and timeless with an editorial flair."}
             </p>
@@ -352,7 +353,14 @@ export default async function AboutPage() {
       {/* Instagram */}
       {instagramSection.isPublished && (
         <Section tone="cream" containerSize="wide">
-          <InstagramStrip title={instagramSection.title || "Moments, as they happen"} />
+          {/* The old stock heading, if saved in the admin, gives way to the new one. */}
+          <InstagramStrip
+            title={
+              instagramSection.title?.startsWith("Moments, as they happen")
+                ? undefined
+                : instagramSection.title
+            }
+          />
         </Section>
       )}
     </>

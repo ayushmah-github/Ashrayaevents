@@ -125,7 +125,7 @@ export default async function DestinationPage({
       </Section>
 
       <Section tone="cream" className="pt-0 sm:pt-0 lg:pt-0">
-        <InstagramStrip title="Moments, as they happen" />
+        <InstagramStrip />
       </Section>
 
     </>
